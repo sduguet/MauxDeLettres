@@ -1,0 +1,686 @@
+/* =====================================================================
+   edition.css — « Le Quotidien » : la maquette journal moderne
+   Chargé en dernier. Papier blanc, encre noire, filets fins et épais,
+   titres en Source Serif 4, interface en Libre Franklin, rubriques en couleur.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   Rubriques : chaque zone porte sa couleur dans --sec
+   --------------------------------------------------------------------- */
+[data-section="partie"] { --sec: var(--c-sec-partie); --sec-soft: #E6EBFC; }
+[data-section="reperage"] { --sec: var(--c-sec-reperage); --sec-soft: #FCE8DC; }
+[data-section="mots"] { --sec: var(--c-sec-mots); --sec-soft: #DDF3E8; }
+[data-section="suivi"] { --sec: var(--c-sec-suivi); --sec-soft: #EFE5FA; }
+
+/* ---------------------------------------------------------------------
+   Typographie
+   --------------------------------------------------------------------- */
+body {
+  font-feature-settings: "kern", "liga";
+  font-variant-numeric: lining-nums;
+}
+
+h1,
+h2 {
+  font-family: var(--font-head);
+  font-optical-sizing: auto;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--fs-2xl);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+}
+h3 {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.mdl-lead {
+  font-family: var(--font-head);
+  font-size: var(--fs-lg);
+  font-weight: 400;
+  color: var(--c-ink-2);
+  line-height: 1.45;
+}
+
+::selection {
+  background: var(--c-highlight);
+  color: var(--c-ink);
+}
+
+a,
+.mdl-link {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover,
+.mdl-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.mdl-icon {
+  flex-shrink: 0;
+  max-width: none;
+}
+
+/* ---------------------------------------------------------------------
+   En-tête : le bandeau du journal, double filet en pied
+   --------------------------------------------------------------------- */
+.mdl-header {
+  background: var(--c-paper);
+  border-bottom: 0;
+  box-shadow: 0 1px 0 var(--c-rule), 0 4px 0 var(--c-paper), 0 5px 0 var(--c-rule);
+  margin-bottom: 5px;
+}
+.mdl-header .mdl-logo {
+  font-size: 28px;
+  margin-right: var(--sp-4);
+}
+
+.mdl-logo {
+  font-family: var(--font-head);
+  font-optical-sizing: auto;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--c-ink);
+}
+.mdl-logo__x {
+  color: var(--c-accent);
+}
+.mdl-logo--big {
+  font-size: 4rem;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.mdl-nav__main {
+  gap: 0;
+  align-self: stretch;
+}
+.mdl-nav__btn {
+  align-self: stretch;
+  min-height: 0;
+  padding: 0 var(--sp-4);
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+.mdl-nav__btn .mdl-icon {
+  color: var(--c-ink-3);
+}
+.mdl-nav__btn:hover {
+  background: var(--c-paper-2);
+  color: var(--c-ink);
+}
+.mdl-nav__btn[aria-current="page"],
+.mdl-nav__btn.active {
+  background: transparent;
+  color: var(--c-primary);
+  box-shadow: inset 0 -4px 0 var(--c-primary);
+}
+.mdl-nav__btn[aria-current="page"] .mdl-icon,
+.mdl-nav__btn.active .mdl-icon {
+  color: var(--c-primary);
+}
+.mdl-nav__count {
+  min-height: 22px;
+  font-size: 13px;
+  background: var(--c-accent);
+  color: #fff;
+}
+
+.mdl-nav__secondary a {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--c-ink-2);
+}
+.mdl-header .mdl-menu__btn {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+.mdl-header .mdl-btn--icon {
+  color: var(--c-ink);
+}
+
+/* ---------------------------------------------------------------------
+   Boutons : nets, lisibles, une seule action pleine par zone
+   --------------------------------------------------------------------- */
+.mdl-btn {
+  border-width: 1.5px;
+  border-radius: var(--r-md);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  padding-inline: var(--sp-5);
+}
+.mdl-btn--icon {
+  padding: 0;
+}
+.mdl-btn--lg {
+  font-size: 1.0625rem;
+  padding-inline: var(--sp-6);
+}
+.mdl-btn--primary {
+  box-shadow: 0 1px 0 var(--c-primary-active);
+}
+.mdl-btn--secondary {
+  background: var(--c-paper);
+  color: var(--c-ink);
+  border-color: var(--c-ink);
+}
+.mdl-btn--secondary:not(:disabled):hover {
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+.mdl-btn--ghost {
+  color: var(--c-primary);
+}
+.mdl-btn--ghost:not(:disabled):hover {
+  background: var(--c-primary-soft);
+}
+.mdl-btn--danger:not(:disabled):hover {
+  background: var(--c-error);
+  color: #fff;
+}
+.mdl-btn:disabled {
+  opacity: 1;
+  background: var(--c-paper-2);
+  border-color: var(--c-line);
+  color: var(--c-ink-3);
+  box-shadow: none;
+}
+.mdl-kbd {
+  border-radius: 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------
+   Cartes → encadrés : filet épais en tête, filet fin autour, pas d'ombre
+   --------------------------------------------------------------------- */
+.mdl-card {
+  border: 1px solid var(--c-line);
+  border-top: 3px solid var(--c-rule);
+  border-radius: 0;
+  box-shadow: none;
+}
+.mdl-card--link:hover {
+  box-shadow: none;
+  border-color: var(--c-ink);
+  border-top-color: var(--c-rule);
+}
+.mdl-card__eyebrow {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--c-primary);
+}
+.mdl-card__title {
+  font-family: var(--font-head);
+}
+.mdl-card > h2,
+.mdl-card > h1 {
+  font-family: var(--font-head);
+}
+
+/* Badges : étiquettes de presse */
+.mdl-badge {
+  border-radius: 2px;
+  min-height: 24px;
+  padding: 0 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.mdl-badge--info {
+  background: var(--c-highlight);
+  color: var(--c-ink);
+}
+
+/* Fenêtres et menus */
+.mdl-popover,
+.mdl-menu__list {
+  border-radius: 0;
+  border: 1px solid var(--c-ink);
+  border-top: 3px solid var(--c-rule);
+}
+.mdl-popover h3 {
+  font-family: var(--font-head);
+  font-size: var(--fs-xl);
+}
+
+/* Régularité : semaine en pastilles */
+.mdl-week__day.is-today {
+  background: var(--c-paper-2);
+  box-shadow: inset 0 -3px 0 var(--c-ink);
+}
+.mdl-week__dot {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--c-line-strong);
+  color: var(--tile-joker-ink);
+  font-size: 0;
+}
+.mdl-week__day.is-joue .mdl-week__dot,
+.mdl-week__dot.is-joue {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+}
+.mdl-week__day.is-gel .mdl-week__dot,
+.mdl-week__dot.is-gel {
+  border-color: var(--tile-joker-ink);
+}
+.mdl-week__day.is-manque .mdl-week__dot,
+.mdl-week__dot.is-manque {
+  border-color: var(--c-ink-2);
+}
+.mdl-week__day.is-avenir .mdl-week__dot,
+.mdl-week__dot.is-avenir {
+  border-style: dashed;
+}
+.mdl-week__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  margin: var(--sp-2) 0 var(--sp-3);
+  padding: 0;
+  list-style: none;
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+.mdl-week__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mdl-week__legend .mdl-week__dot {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------------
+   En-tête de page : titre de une avec filet
+   --------------------------------------------------------------------- */
+.mdl-page__head--rule {
+  padding-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--c-rule);
+}
+.mdl-page__head--rule > h1 {
+  font-size: var(--fs-3xl);
+}
+
+/* ---------------------------------------------------------------------
+   Accueil : la Une
+   --------------------------------------------------------------------- */
+.mdl-une__mast {
+  margin-bottom: var(--sp-5);
+}
+.mdl-une__dateline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-5);
+  margin: 0 0 var(--sp-4);
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--c-line);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.mdl-une__date {
+  color: var(--c-ink);
+  font-weight: 700;
+}
+.mdl-une__date::first-letter {
+  text-transform: uppercase;
+}
+.mdl-une__dateline .mdl-flame-inline {
+  margin: 0 0 0 auto;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-2);
+}
+.mdl-une__headline {
+  max-width: 28ch;
+  margin: 0;
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.mdl-une__theme {
+  background: linear-gradient(transparent 58%, var(--c-highlight) 58%, var(--c-highlight) 92%, transparent 92%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.06em;
+}
+
+.mdl-une {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  border-top: 3px solid var(--c-rule);
+}
+.mdl-une__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+  padding: var(--sp-5) var(--sp-5) var(--sp-6);
+  border-left: 1px solid var(--c-line);
+}
+.mdl-une__col:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.mdl-une__col:last-child {
+  padding-right: 0;
+}
+.mdl-une__col > p {
+  margin: 0;
+}
+.mdl-une__title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  color: var(--sec);
+  font-size: var(--fs-xl);
+}
+.mdl-une__title::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--sec);
+  flex-shrink: 0;
+}
+.mdl-une__col--lead .mdl-une__title {
+  font-size: 2rem;
+}
+.mdl-une__lead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+.mdl-une__lead .mdl-homecard__mini {
+  padding: 0;
+}
+.mdl-une__lead .mdl-board--mini {
+  --board-size: 304px;
+  --b-frame: 6px;
+}
+.mdl-une__leadtext {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  height: 100%;
+}
+.mdl-une__leadtext > p {
+  margin: 0;
+}
+.mdl-une__deck {
+  font-family: var(--font-head);
+  font-size: var(--fs-lg);
+  line-height: 1.45;
+  color: var(--c-ink-2);
+}
+.mdl-une__meta {
+  color: var(--c-ink-2);
+}
+.mdl-une__meta .mdl-badge {
+  margin-left: var(--sp-1);
+}
+.mdl-une__big {
+  font-family: var(--font-head);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--c-ink);
+}
+.mdl-une__num {
+  display: block;
+  font-size: 4rem;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--sec);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.mdl-une__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.mdl-une__steps > li {
+  counter-increment: step;
+  display: flex;
+  gap: var(--sp-2);
+  padding: var(--sp-2) 0;
+  border-top: 1px solid var(--c-line);
+}
+.mdl-une__steps > li:last-child {
+  border-bottom: 1px solid var(--c-line);
+}
+.mdl-une__steps > li::before {
+  content: counter(step);
+  min-width: 1.2em;
+  font-weight: 800;
+  color: var(--sec);
+}
+.mdl-une__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: auto;
+  padding-top: var(--sp-3);
+}
+.mdl-une__col:not(.mdl-une__col--lead) .mdl-une__actions > .mdl-btn {
+  flex: 1 1 auto;
+}
+
+.mdl-une__briefs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--c-rule);
+  border-bottom: 1px solid var(--c-rule);
+}
+.mdl-une__brief {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4) 0;
+  background: transparent;
+}
+.mdl-une__brief + .mdl-une__brief {
+  padding-left: var(--sp-5);
+  border-left: 1px solid var(--c-line);
+}
+.mdl-une__brief p {
+  margin: 0;
+}
+.mdl-une__brief strong {
+  font-family: var(--font-head);
+  font-size: var(--fs-lg);
+}
+
+.mdl-une__more {
+  display: flex;
+  gap: var(--sp-5);
+  margin-top: var(--sp-5);
+  font-weight: 600;
+}
+.mdl-une__more a {
+  color: var(--c-ink);
+}
+.mdl-une__more a:hover {
+  color: var(--c-primary);
+}
+
+/* ---------------------------------------------------------------------
+   Tous les exercices : rubriques en colonnes de journal
+   --------------------------------------------------------------------- */
+.mdl-rubrique {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--sp-6);
+  padding: var(--sp-5) 0 var(--sp-6);
+  border-bottom: 1px solid var(--c-line);
+}
+.mdl-rubrique__head h2 {
+  margin: 0 0 var(--sp-2);
+  padding-top: var(--sp-2);
+  border-top: 6px solid var(--sec);
+  color: var(--sec);
+  font-size: 1.75rem;
+}
+.mdl-rubrique__head p {
+  margin: 0;
+  color: var(--c-ink-2);
+}
+.mdl-rubrique__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mdl-rubrique__list > li {
+  display: flex;
+  border-left: 1px solid var(--c-line);
+}
+.mdl-rubrique__list > li:nth-child(3n + 1) {
+  border-left: 0;
+}
+.mdl-rubrique__list > li:nth-child(n + 4) {
+  border-top: 1px solid var(--c-line);
+}
+.mdl-article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  width: 100%;
+  padding: var(--sp-3) var(--sp-5) var(--sp-4);
+  color: var(--c-ink);
+  text-decoration: none;
+  border-radius: 0;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.mdl-rubrique__list > li:nth-child(3n + 1) .mdl-article {
+  padding-left: 0;
+}
+.mdl-article:hover {
+  background: var(--sec-soft);
+  color: var(--c-ink);
+  text-decoration: none;
+}
+.mdl-rubrique__list > li:nth-child(3n + 1) .mdl-article:hover {
+  padding-left: var(--sp-3);
+  margin-left: calc(-1 * var(--sp-3));
+  width: calc(100% + var(--sp-3));
+}
+.mdl-article__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-head);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.mdl-article__text {
+  color: var(--c-ink-2);
+  line-height: 1.5;
+}
+.mdl-article__meta {
+  color: var(--c-ink-3);
+  font-size: var(--fs-sm);
+}
+.mdl-article__go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-top: auto;
+  padding-top: var(--sp-2);
+  color: var(--sec);
+  font-weight: 700;
+}
+.mdl-article:hover .mdl-article__go {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------------------------------------------------------------------
+   Premier lancement
+   --------------------------------------------------------------------- */
+.mdl-welcome {
+  background: var(--c-paper);
+}
+.mdl-welcome__card {
+  border: 0;
+  border-top: 6px solid var(--c-rule);
+  box-shadow: none;
+  padding: var(--sp-6) 0 0;
+}
+.mdl-welcome__tagline {
+  font-family: var(--font-head);
+}
+
+/* Plateau : cadre d'encre, sans ombre portée */
+.mdl-board {
+  border-radius: 2px;
+  box-shadow: none;
+}
+.mdl-board__coord.is-active {
+  background: var(--c-highlight);
+  color: var(--c-ink);
+}
+
+/* ---------------------------------------------------------------------
+   Encadrés de retour, d'indices et de citation : filet complet teinté,
+   jamais de barre sur un seul côté. Le pictogramme porte l'état.
+   --------------------------------------------------------------------- */
+.mdl-feedback {
+  border: 1px solid var(--fb, var(--c-primary));
+  border-radius: 0;
+}
+.mdl-feedback--success { --fb: var(--c-success); }
+.mdl-feedback--error { --fb: var(--c-error); }
+.mdl-feedback--info { --fb: var(--c-primary); }
+.mdl-hints {
+  border: 1px solid var(--c-line-strong);
+  border-radius: 0;
+}
+.mdl-author {
+  border: 0;
+  border-top: 1px solid var(--c-rule);
+  border-bottom: 1px solid var(--c-rule);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-head);
+  font-size: var(--fs-lg);
+}
+.mdl-notebook__due {
+  border-left-width: 1px;
+  border-left-color: var(--c-line);
+  background: var(--c-primary-soft);
+}

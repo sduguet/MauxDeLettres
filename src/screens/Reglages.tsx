@@ -52,9 +52,9 @@ export default function Reglages() {
             value={s.textSize}
             onChange={(v) => set({ textSize: v })}
             options={[
-              { value: 'normal', label: <span style={{ fontSize: '18px' }}>Normal Aa</span> },
-              { value: 'grand', label: <span style={{ fontSize: '21px' }}>Grand Aa</span> },
-              { value: 'tres-grand', label: <span style={{ fontSize: '24px' }}>Très grand Aa</span> },
+              { value: 'normal', label: <span style={{ fontSize: '16px' }}>Normal Aa</span> },
+              { value: 'grand', label: <span style={{ fontSize: '18px' }}>Grand Aa</span> },
+              { value: 'tres-grand', label: <span style={{ fontSize: '20px' }}>Très grand Aa</span> },
             ]}
           />
         </Row>

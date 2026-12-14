@@ -28,7 +28,7 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  textSize: 'grand',
+  textSize: 'normal',
   contrast: 'normal',
   motion: 'normal',
   timerEnabled: false,
@@ -59,6 +59,15 @@ export const useSettings = create<SettingsStore>()(
       set: (patch) => set(patch),
       reset: () => set(DEFAULT_SETTINGS),
     }),
-    { name: 'mdl-settings', version: 1 },
+    {
+      name: 'mdl-settings',
+      version: 2,
+      // v2 : nouvelle maquette, la taille « Normale » (16 px) devient la référence.
+      migrate: (persisted, version) => {
+        const s = (persisted ?? {}) as Partial<Settings>;
+        if (version < 2 && s.textSize === 'grand') s.textSize = 'normal';
+        return s as SettingsStore;
+      },
+    },
   ),
 );

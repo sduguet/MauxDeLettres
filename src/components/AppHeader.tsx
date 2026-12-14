@@ -4,11 +4,12 @@ import { useStreak, currentStreak, weekDays, MAX_FREEZES } from '../store/streak
 import { useNotebook, dueEntries } from '../store/notebook';
 import { useSettings } from '../store/settings';
 import { today } from '../lib/dates';
+import { IconBook, IconChevronDown, IconCollapse, IconExpand, IconGrid, IconPlay, IconSnow } from './Icons';
 
 const FlameIcon = ({ size = 28 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden className="mdl-flame__icon">
     <path d="M12 2c1 3.5 5 5.5 5 11a5 5 0 0 1-10 0c0-2.3 1-3.8 2.2-5 .2 1.6.9 2.7 2 3.2C10.7 8 11.3 5 12 2z" fill="var(--c-accent)" />
-    <path d="M12 12.5c.6 1.6 2.3 2.3 2.3 4.3a2.3 2.3 0 0 1-4.6 0c0-1.1.5-1.9 1.1-2.5.1.7.4 1.1.9 1.3-.1-1.2 0-2.1.3-3.1z" fill="#E08A4B" />
+    <path d="M12 12.5c.6 1.6 2.3 2.3 2.3 4.3a2.3 2.3 0 0 1-4.6 0c0-1.1.5-1.9 1.1-2.5.1.7.4 1.1.9 1.3-.1-1.2 0-2.1.3-3.1z" fill="var(--c-highlight)" />
   </svg>
 );
 
@@ -57,15 +58,20 @@ export function StreakFlame({ inline }: { inline?: boolean }) {
             {week.map((d, i) => (
               <div key={d.day} className={`mdl-week__day is-${d.state} ${d.day === today() ? 'is-today' : ''}`}>
                 <span className="mdl-week__label">{'LMMJVSD'[i]}</span>
-                <span className="mdl-week__dot" aria-label={d.state === 'joue' ? 'joué' : d.state === 'gel' ? 'gel utilisé' : d.state === 'manque' ? 'pas joué' : 'à venir'}>
-                  {d.state === 'joue' ? '●' : d.state === 'gel' ? '❄' : d.state === 'manque' ? '○' : '·'}
+                <span className="mdl-week__dot" role="img" aria-label={d.state === 'joue' ? 'joué' : d.state === 'gel' ? 'gel utilisé' : d.state === 'manque' ? 'pas joué' : 'à venir'}>
+                  {d.state === 'gel' && <IconSnow size={16} />}
                 </span>
               </div>
             ))}
           </div>
-          <p className="mdl-hint">● joué · ❄ gel · ○ pas joué · · à venir</p>
+          <ul className="mdl-week__legend">
+            <li><span className="mdl-week__dot is-joue" aria-hidden /> joué</li>
+            <li><span className="mdl-week__dot is-gel" aria-hidden><IconSnow size={14} /></span> gel</li>
+            <li><span className="mdl-week__dot is-manque" aria-hidden /> pas joué</li>
+            <li><span className="mdl-week__dot is-avenir" aria-hidden /> à venir</li>
+          </ul>
           <p>
-            Gels disponibles : {freezes > 0 ? '❄ '.repeat(freezes).trim() : 'aucun'} ({MAX_FREEZES} au maximum)
+            Gels disponibles : <strong>{freezes > 0 ? freezes : 'aucun'}</strong> ({MAX_FREEZES} au maximum)
           </p>
           <p className="mdl-hint">Vous gagnez un gel tous les 7 jours joués ; il protège votre série un jour d’absence.</p>
           <p className="mdl-hint">
@@ -113,13 +119,13 @@ export function AppHeader() {
         </Link>
         <nav className="mdl-nav__main" aria-label="Navigation principale">
           <NavLink to="/puzzle-du-jour" className="mdl-nav__btn">
-            <span aria-hidden>▣</span> Puzzle du jour
+            <IconGrid /> Puzzle du jour
           </NavLink>
           <NavLink to="/seance" className="mdl-nav__btn">
-            <span aria-hidden>▶</span> Ma séance
+            <IconPlay /> Ma séance
           </NavLink>
           <NavLink to="/carnet" className="mdl-nav__btn">
-            <span aria-hidden>▤</span> Mon carnet
+            <IconBook /> Mon carnet
             {due > 0 && <span className="mdl-badge mdl-badge--info mdl-nav__count">{due}</span>}
           </NavLink>
         </nav>
@@ -132,7 +138,7 @@ export function AppHeader() {
           </nav>
           <div className="mdl-menu" ref={menuRef}>
             <button type="button" className="mdl-btn mdl-btn--ghost mdl-menu__btn" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
-              Plus ▾
+              Plus <IconChevronDown size={18} />
             </button>
             {menu && (
               <div className="mdl-menu__list" role="menu" onClick={() => setMenu(false)}>
@@ -145,7 +151,7 @@ export function AppHeader() {
             )}
           </div>
           <button type="button" className="mdl-btn mdl-btn--ghost mdl-btn--icon" onClick={toggleFs} aria-label={fs ? 'Quitter le plein écran' : 'Plein écran'} title={fs ? 'Quitter le plein écran' : 'Plein écran'}>
-            {fs ? '⤡' : '⛶'}
+            {fs ? <IconCollapse /> : <IconExpand />}
           </button>
         </div>
       </div>

@@ -9,6 +9,8 @@ Conventions de ce document :
 - Les micro-copies entre « » sont **exactes** : à reprendre telles quelles. Centraliser toutes les chaînes dans `src/i18n/fr.ts` (accords au féminin : « sûre », « prête »).
 - Les exemples de mots sont illustratifs : la vérité vient du dictionnaire chargé.
 
+> **Maquette visuelle remplacée (décembre 2026).** Les couleurs, polices, rayons et ombres du § 2 sont remplacés par `DESIGN.md` à la racine (« Le Quotidien »). Les principes, parcours, écrans et micro-copies de ce document restent valables.
+
 ---
 
 ## 1. Principes
