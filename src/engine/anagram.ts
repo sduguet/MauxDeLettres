@@ -50,13 +50,15 @@ export function anagrams(dawg: Dawg, letters: string, opts: { exact?: boolean; m
 /** Différence de multiensembles : lettres de `word` qui ne sont pas dans `letters`. */
 export function extraLetters(word: string, letters: string): string {
   const arr = letters.split('');
-  let extra = '';
+  const unmatched: string[] = [];
   for (const ch of word) {
     const i = arr.indexOf(ch);
     if (i >= 0) arr.splice(i, 1);
-    else extra += ch;
+    else unmatched.push(ch);
   }
-  return extra;
+  // Les jokers du tirage couvrent autant de lettres non trouvées.
+  const blanks = arr.filter((c) => c === '?').length;
+  return unmatched.slice(blanks).join('');
 }
 
 export interface PlusOne {

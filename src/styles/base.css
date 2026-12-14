@@ -1,0 +1,722 @@
+/* =====================================================================
+   base.css — reset, typographie, gabarit de l'application, tableaux, champs
+   Maux de lettres · « papier, encre, brique et canard »
+   Utilise uniquement les variables de tokens.css (ne rien coder en dur
+   qui doive changer avec le contraste ou la taille du texte).
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Reset doux
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-width: 1200px; /* 1280 px d’écran moins la barre de défilement */
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+/* Les SVG en ligne (étoile, flamme) restent dans le flux du texte */
+svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+ul,
+ol {
+  margin: 0 0 var(--sp-3);
+  padding-left: 1.4em;
+}
+
+dl,
+dd {
+  margin: 0;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--c-line);
+  margin: var(--sp-4) 0;
+}
+
+pre,
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: var(--fs-xs);
+}
+
+blockquote {
+  margin: 0;
+}
+
+::selection {
+  background: var(--c-primary-soft);
+  color: var(--c-ink);
+}
+
+/* ---------------------------------------------------------------------
+   2. Typographie
+   --------------------------------------------------------------------- */
+h1,
+h2,
+h3 {
+  font-family: var(--font-ui);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  color: var(--c-ink);
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: var(--fs-2xl);
+  margin: 0 0 var(--sp-2);
+}
+
+h2 {
+  font-size: var(--fs-xl);
+  margin: 0 0 var(--sp-3);
+}
+
+h3 {
+  font-size: var(--fs-lg);
+  margin: 0 0 var(--sp-2);
+}
+
+p {
+  margin: 0 0 var(--sp-3);
+}
+
+strong,
+b {
+  font-weight: var(--fw-bold);
+}
+
+a,
+.mdl-link {
+  color: var(--c-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  border-radius: var(--r-sm);
+  transition: color var(--dur-fast) var(--ease), text-decoration-thickness var(--dur-fast) var(--ease);
+}
+a:hover,
+.mdl-link:hover {
+  color: var(--c-primary-hover);
+  text-decoration-thickness: 2px;
+}
+
+/* Bouton présenté comme un lien (« Jeter un œil », « Comment est-il calculé ? ») */
+.mdl-link {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  text-align: left;
+}
+
+/* Phrase d'introduction sous un titre */
+.mdl-lead {
+  font-size: var(--fs-lg);
+  color: var(--c-ink-2);
+  line-height: var(--lh-body);
+  max-width: 60ch;
+}
+
+/* Texte d'aide discret (jamais plus clair que --c-ink-2 sous 16 px) */
+.mdl-hint {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-2);
+  font-weight: var(--fw-regular);
+  font-style: normal;
+}
+p.mdl-hint {
+  margin: 0;
+}
+
+/* Mots et tirages en Lexend */
+.mdl-mono {
+  font-family: var(--font-tile);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mdl-center {
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------------
+   3. En-tête global (64 px)
+   --------------------------------------------------------------------- */
+.mdl-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--header-h);
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.mdl-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  height: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--page-pad-x);
+}
+
+/* La taille du texte de l'en-tête est plafonnée pour que la barre tienne
+   à 1280 px, même en « Très grand ». */
+.mdl-header .mdl-logo {
+  font-size: min(var(--fs-lg), 26px);
+  flex-shrink: 0;
+}
+
+.mdl-nav__main {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.mdl-nav__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 48px;
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-md);
+  color: var(--c-ink);
+  font-size: min(var(--fs-md), 21px);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+.mdl-nav__btn > span[aria-hidden] {
+  color: var(--c-ink-2);
+  font-size: 1.05em;
+  line-height: 1;
+}
+.mdl-nav__btn:hover {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+  text-decoration: none;
+}
+.mdl-nav__btn[aria-current="page"],
+.mdl-nav__btn.active {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+  box-shadow: inset 0 -4px 0 var(--c-primary);
+}
+.mdl-nav__btn[aria-current="page"] > span[aria-hidden],
+.mdl-nav__btn.active > span[aria-hidden] {
+  color: var(--c-primary);
+}
+.mdl-nav__btn:focus-visible {
+  border-radius: var(--r-md);
+}
+
+.mdl-nav__count {
+  margin-left: var(--sp-1);
+  min-height: 24px;
+  padding: 0 var(--sp-2);
+  font-size: min(var(--fs-sm), 18px);
+}
+
+.mdl-header__right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Liens secondaires : visibles à partir de 1600 px, sinon menu « Plus ▾ » */
+.mdl-nav__secondary {
+  display: none;
+  align-items: center;
+  gap: var(--sp-1);
+}
+.mdl-nav__secondary a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  color: var(--c-ink-2);
+  font-size: min(var(--fs-md), 21px);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mdl-nav__secondary a:hover {
+  color: var(--c-primary);
+  text-decoration: underline;
+}
+.mdl-nav__secondary a[aria-current="page"],
+.mdl-nav__secondary a.active {
+  color: var(--c-primary);
+  font-weight: var(--fw-bold);
+}
+
+.mdl-header .mdl-btn--icon {
+  font-size: 22px;
+}
+
+@media (min-width: 1600px) {
+  .mdl-nav__secondary {
+    display: flex;
+  }
+  .mdl-header .mdl-menu {
+    display: none;
+  }
+}
+/* En « Très grand », les liens secondaires restent dans le menu jusqu'à 1920 px */
+@media (min-width: 1600px) and (max-width: 1919px) {
+  html[data-text-size="tres-grand"] .mdl-nav__secondary {
+    display: none;
+  }
+  html[data-text-size="tres-grand"] .mdl-header .mdl-menu {
+    display: block;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   4. Gabarit des pages
+   --------------------------------------------------------------------- */
+.mdl-main {
+  display: block;
+  min-height: calc(100dvh - var(--header-h));
+}
+
+.mdl-page {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--sp-6) var(--page-pad-x) var(--sp-8);
+  min-width: 0;
+}
+
+/* Colonne de lecture (~760 px de contenu) */
+.mdl-page--narrow,
+.mdl-page.mdl-narrow,
+.mdl-page--settings {
+  max-width: calc(760px + 2 * var(--page-pad-x));
+}
+.mdl-narrow {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.mdl-page.mdl-narrow {
+  max-width: calc(760px + 2 * var(--page-pad-x));
+}
+
+/* Réglages : cartes empilées */
+.mdl-page--settings > h1 {
+  margin-bottom: var(--sp-5);
+}
+.mdl-page--settings > .mdl-card + .mdl-card {
+  margin-top: var(--sp-5);
+}
+
+/* En-tête de page : retour + titre + phrase */
+.mdl-page__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-6);
+}
+.mdl-page__head > h1,
+.mdl-page__head > p {
+  margin: 0;
+}
+.mdl-page__head > .mdl-btn--ghost {
+  margin-left: calc(-1 * var(--sp-4));
+}
+.mdl-page__head > .mdl-progress {
+  width: 100%;
+  max-width: 560px;
+  margin-top: var(--sp-2);
+}
+
+.mdl-page__head--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-5);
+}
+.mdl-page__head--row > div:first-child {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.mdl-page__head--row h1 {
+  margin-bottom: var(--sp-2);
+}
+.mdl-page__head--row .mdl-lead {
+  margin: 0;
+}
+
+/* Section de page */
+.mdl-section {
+  margin-top: var(--sp-7);
+  min-width: 0;
+}
+.mdl-page__head + .mdl-section,
+.mdl-section:first-child {
+  margin-top: 0;
+}
+.mdl-section > h2 {
+  margin-bottom: var(--sp-2);
+}
+.mdl-section > h2 + .mdl-hint {
+  display: block;
+  margin-bottom: var(--sp-4);
+}
+.mdl-section > h2 + :not(.mdl-hint) {
+  margin-top: var(--sp-3);
+}
+
+/* Rangée d'éléments (boutons, champs) */
+.mdl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.mdl-row > .mdl-field {
+  flex: 1 1 240px;
+}
+/* Une cellule de tableau ne doit jamais devenir une boîte flex */
+td.mdl-row {
+  display: table-cell;
+  white-space: nowrap;
+}
+td.mdl-row > * + * {
+  margin-left: var(--sp-2);
+}
+
+/* Grille 2 colonnes (progression, semaine ODS) */
+.mdl-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+
+/* Liste de puces / boutons en ligne */
+.mdl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Barre d'outils (recherche, tri, ajout) */
+.mdl-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-4);
+  margin: var(--sp-5) 0 var(--sp-4);
+}
+.mdl-toolbar > .mdl-field {
+  flex: 0 1 320px;
+  min-width: 220px;
+}
+.mdl-toolbar__end {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-left: auto;
+}
+
+/* Détails techniques repliés (« Détails pour votre fils ») */
+.mdl-details {
+  margin-top: var(--sp-4);
+}
+.mdl-details > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--c-ink-2);
+  cursor: pointer;
+}
+.mdl-details pre {
+  max-height: 240px;
+  overflow: auto;
+  margin: var(--sp-2) 0 0;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--c-paper-2);
+  border-radius: var(--r-md);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------------
+   5. Tableaux
+   --------------------------------------------------------------------- */
+.mdl-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  font-size: var(--fs-md);
+  margin: var(--sp-3) 0 var(--sp-4);
+}
+
+.mdl-table th,
+.mdl-table td {
+  padding: var(--sp-3) var(--sp-4);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--c-line);
+  overflow-wrap: anywhere;
+}
+
+.mdl-table thead th {
+  background: var(--c-paper-2);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.mdl-table tbody th {
+  font-weight: var(--fw-regular);
+  color: var(--c-ink);
+}
+
+.mdl-table tbody tr:last-child > th,
+.mdl-table tbody tr:last-child > td {
+  border-bottom: 0;
+}
+
+.mdl-table .is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+/* Boutons dans les tableaux : un peu plus compacts, toujours ≥ 44 px */
+.mdl-table .mdl-btn {
+  min-height: var(--target-min);
+  padding-inline: var(--sp-3);
+}
+
+.mdl-table--hover tbody tr {
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.mdl-table--hover tbody tr:hover {
+  background: var(--c-paper);
+}
+
+.mdl-table__word {
+  font-family: var(--font-tile);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-word);
+  white-space: nowrap;
+}
+
+.mdl-table__tags .mdl-badge {
+  margin: 2px var(--sp-1) 2px 0;
+}
+
+/* ---------------------------------------------------------------------
+   6. Champs de formulaire
+   --------------------------------------------------------------------- */
+.mdl-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+  margin: 0;
+}
+.mdl-field > .mdl-hint {
+  display: block;
+}
+
+.mdl-field__label {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  color: var(--c-ink);
+  line-height: var(--lh-tight);
+}
+
+.mdl-input,
+.mdl-wordinput,
+select.mdl-input,
+textarea.mdl-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 var(--sp-4);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  border: 2px solid var(--c-line-strong);
+  border-radius: var(--r-md);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-tight);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.mdl-input::placeholder,
+.mdl-wordinput::placeholder {
+  color: var(--c-ink-3);
+  opacity: 1;
+}
+
+.mdl-input:hover,
+.mdl-wordinput:hover {
+  border-color: var(--c-ink-2);
+}
+
+.mdl-input:focus,
+.mdl-wordinput:focus {
+  outline: none;
+  border-color: var(--c-primary);
+  box-shadow: var(--focus-ring);
+  border-radius: var(--r-md);
+}
+
+.mdl-input:disabled,
+.mdl-wordinput:disabled {
+  background: var(--c-paper-2);
+  color: var(--c-ink-2);
+  cursor: not-allowed;
+}
+
+textarea.mdl-input {
+  min-height: calc(3 * 1.5em + 2 * var(--sp-3));
+  padding: var(--sp-3) var(--sp-4);
+  line-height: var(--lh-body);
+  resize: vertical;
+  font-size: var(--fs-md);
+}
+
+select.mdl-input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 48px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%234A433A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px 16px;
+}
+
+input[type="date"].mdl-input {
+  font-family: var(--font-ui);
+  padding-right: var(--sp-3);
+}
+input[type="date"].mdl-input::-webkit-calendar-picker-indicator {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+/* Saisie rapide de mots : grandes capitales Lexend */
+.mdl-wordinput {
+  min-height: 64px;
+  font-family: var(--font-tile);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-xl);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Case à cocher de 44 px de haut */
+.mdl-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--target-min);
+  font-size: var(--fs-md);
+  cursor: pointer;
+  user-select: none;
+}
+.mdl-check > input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--c-primary);
+  cursor: pointer;
+}
+.mdl-check > input[type="checkbox"]:focus-visible {
+  box-shadow: var(--focus-ring);
+}

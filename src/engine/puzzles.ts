@@ -28,7 +28,7 @@ export const THEMES: Record<ThemeId, { label: string; description: string }> = {
 
 /** Thème du jour selon le jour de la semaine (0 = dimanche). */
 export function themeForDay(day: number): ThemeId {
-  return (['dimanche', 'scrabbles', 'casesCheres', 'raccords', 'lettresCheres', 'petitsMots', 'joker'] as ThemeId[])[day];
+  return (['dimanche', 'scrabbles', 'casesCheres', 'raccords', 'petitsMots', 'lettresCheres', 'joker'] as ThemeId[])[day];
 }
 
 export interface GamePosition {
@@ -124,7 +124,8 @@ function fitsTheme(m: PuzzleMetrics, theme: ThemeId | undefined, rack: string, t
   if (!theme || theme === 'dimanche') return true;
   switch (theme) {
     case 'scrabbles':
-      return m.bingo;
+      // « Sec » : sans joker.
+      return m.bingo && !rack.includes('?');
     case 'casesCheres':
       return m.usesWordMult || m.heavyPremium;
     case 'raccords':
@@ -167,7 +168,9 @@ export function generatePuzzle(lex: Lexicon, seed: string, level: Level, theme?:
           const bag = pos.bag.filter((c) => c !== '?');
           const hasBlank = pos.bag.includes('?') || pos.leave.includes('?');
           if (!hasBlank) break;
-          const leave = pos.leave.includes('?') ? pos.leave : pos.leave.slice(0, 5) + '?';
+          // On garde tout le reliquat et on y ajoute le joker du sac (le reliquat compte au plus 6 lettres).
+          const leave = pos.leave.includes('?') ? pos.leave : pos.leave + '?';
+          if (leave.length > 7) continue;
           rack = leave + drawN(rng, bag, 7 - leave.length).rack;
         } else {
           const d = drawDuplicate(rng, pos.bag, pos.leave, pos.moveNumber);
@@ -269,7 +272,7 @@ export function generateClassique(lex: Lexicon, seed: string): ClassiquePuzzle {
     const d = drawN(rng, bag, 7);
     const moves = dedupeMoves(generateMoves(lex.dawg, pos.board, d.rack));
     if (moves.length < 5) continue;
-    const options = buildStrategicChoices(lex.dawg, pos.board, d.rack, moves);
+    const options = buildStrategicChoices(lex.dawg, pos.board, d.rack, moves, d.bag.length);
     if (options.length < 3) continue;
     let bestIndex = 0;
     options.forEach((o, i) => {
@@ -297,3 +300,40 @@ export function generateClassique(lex: Lexicon, seed: string): ClassiquePuzzle {
 }
 
 export const rackValue = (rack: string) => [...rack].reduce((s, c) => s + (LETTER_VALUES[c] ?? 0), 0);
+
+// ---------- Parties de Duplicate (express, dimanche) ----------
+
+export interface DuplicateStep {
+  board: string;
+  rack: string;
+  moveNumber: number;
+  /** Meilleurs coups dédoublonnés (au plus 40). Le premier est le top, joué ensuite. */
+  moves: Move[];
+}
+
+/**
+ * Prépare une partie complète : en Duplicate, la suite des tirages ne dépend que des tops joués,
+ * donc toute la partie peut être calculée à l'avance.
+ * skip = nombre de coups joués automatiquement avant la première étape (grand puzzle du dimanche).
+ */
+export function generateDuplicateGame(lex: Lexicon, seed: string, steps: number, skip = 0): DuplicateStep[] {
+  const rng = makeRng(seed);
+  let board = EMPTY_BOARD;
+  let bag = fullBag();
+  let leave = '';
+  let moveNumber = 1;
+  const out: DuplicateStep[] = [];
+  while (out.length < steps) {
+    const d = drawDuplicate(rng, bag, leave, moveNumber);
+    if (!d) break;
+    const moves = dedupeMoves(generateMoves(lex.dawg, board, d.rack));
+    if (!moves.length) break;
+    if (moveNumber > skip) out.push({ board, rack: d.rack, moveNumber, moves: moves.slice(0, 40) });
+    const top = moves[0];
+    leave = removeFromRack(d.rack, rackLettersUsed(board, top)) ?? '';
+    board = applyMove(board, top);
+    bag = d.bag;
+    moveNumber++;
+  }
+  return out;
+}

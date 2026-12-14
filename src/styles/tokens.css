@@ -1,0 +1,207 @@
+/* ===== tokens.css ===== */
+:root {
+  /* ---------- Typographie ---------- */
+  --font-ui: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-tile: "Lexend", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-logo: "Fraunces", Georgia, serif;
+
+  /* La taille de base est portée par html (cf. data-text-size). 1rem = 18 / 21 / 24 px */
+  --fs-xs: 0.8125rem;   /* 14,6 / 17 / 19,5 px — mentions légales, unités de graphique */
+  --fs-sm: 0.875rem;    /* 15,75 / 18,4 / 21 px — libellés secondaires */
+  --fs-md: 1rem;        /* texte courant */
+  --fs-lg: 1.25rem;     /* consignes, sous-titres */
+  --fs-xl: 1.5rem;      /* titres de carte, titres de modale */
+  --fs-2xl: 2rem;       /* titre d'écran */
+  --fs-3xl: 2.75rem;    /* gros chiffre de résultat (87 %) */
+  --fs-display: 3.5rem; /* mot à juger (Validité éclair, Raccords) */
+
+  --lh-tight: 1.2;
+  --lh-body: 1.5;
+  --fw-regular: 400;
+  --fw-bold: 700;
+  --tracking-word: 0.06em; /* mots affichés en capitales */
+
+  /* ---------- Couleurs : base ---------- */
+  --c-paper: #FBF7F0;        /* fond d'application */
+  --c-paper-2: #F4EEE3;      /* bandeaux, zones secondaires */
+  --c-surface: #FFFFFF;      /* cartes, modales, champs */
+  --c-ink: #1F1B16;          /* texte principal */
+  --c-ink-2: #4A433A;        /* texte secondaire */
+  --c-ink-3: #6B6257;        /* libellés discrets (≥ 16 px) */
+  --c-line: #DDD3C3;         /* bordures légères */
+  --c-line-strong: #A89A86;  /* bordures de champs (≥ 3:1) */
+
+  --c-primary: #2F4A6B;      /* bleu ardoise : actions */
+  --c-primary-hover: #243A55;
+  --c-primary-active: #1B2D43;
+  --c-primary-soft: #E3EAF2; /* fond sélection, survol léger */
+  --c-on-primary: #FFFFFF;
+
+  --c-accent: #A94A24;       /* terracotta : identité, flamme */
+  --c-accent-soft: #F6E2D6;
+
+  --c-success: #2F6B3A;
+  --c-success-soft: #E2EFE3;
+  --c-error: #A3332A;
+  --c-error-soft: #F7E1DD;
+  --c-warning: #7F5300;
+  --c-warning-soft: #F8EDD2;
+
+  --c-focus: #1A5FB4;        /* anneau de focus */
+  --c-overlay: rgba(31, 27, 22, 0.45);
+
+  /* ---------- Plateau ---------- */
+  --board-frame: #D9CBB0;    /* cadre + gouttière des coordonnées */
+  --board-gap: #BFAE8F;      /* lignes entre cases */
+  --cell-bg: #F1EADB;        /* case simple */
+  --cell-ink: #7A6E5E;       /* libellés des cases (MT, LD…) si fond clair */
+  --cell-mt: #A63D2F;        /* mot compte triple */
+  --cell-mt-ink: #FFFFFF;
+  --cell-md: #EBC3B2;        /* mot compte double (et étoile) */
+  --cell-md-ink: #5C2318;
+  --cell-lt: #1F5F7A;        /* lettre compte triple */
+  --cell-lt-ink: #FFFFFF;
+  --cell-ld: #BCD8E4;        /* lettre compte double */
+  --cell-ld-ink: #173F52;
+  --coord-ink: #4A433A;
+
+  /* ---------- Pions ---------- */
+  --tile-bg: #F3DDB0;        /* pion posé (bois clair) */
+  --tile-bg-2: #E9CC93;      /* dégradé bas */
+  --tile-edge: #B8955A;
+  --tile-ink: #2A2118;
+  --tile-value-ink: #5A4A33;
+  --tile-new-bg: #FFF4D6;    /* pion provisoire (posé ce tour) */
+  --tile-new-border: var(--c-primary);
+  --tile-joker-ink: #1F5F7A; /* lettre d'un joker */
+  --tile-last-ring: var(--c-accent);       /* dernière pose */
+  --tile-ghost-bg: #DCE6F2;  /* coup survolé dans le corrigé */
+  --tile-ghost-ink: #1B2D43;
+  --tile-ghost-border: var(--c-primary);
+  --tile-hot-ring: #7F5300;  /* chasse aux cases chaudes : marqueur posé */
+
+  /* ---------- Espacements (px fixes : la mise en page ne doit pas exploser en très grand texte) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  /* ---------- Rayons ---------- */
+  --r-sm: 6px;   /* pions, badges carrés */
+  --r-md: 10px;  /* boutons, champs */
+  --r-lg: 16px;  /* cartes, modales */
+  --r-pill: 999px;
+
+  /* ---------- Ombres (douces, chaudes) ---------- */
+  --sh-1: 0 1px 2px rgba(60, 40, 20, 0.10);
+  --sh-2: 0 2px 6px rgba(60, 40, 20, 0.10), 0 1px 2px rgba(60, 40, 20, 0.08);
+  --sh-3: 0 8px 24px rgba(60, 40, 20, 0.14), 0 2px 6px rgba(60, 40, 20, 0.08);
+  --sh-tile: 0 2px 0 var(--tile-edge), 0 3px 4px rgba(60, 40, 20, 0.18);
+  --sh-tile-lift: 0 6px 0 var(--tile-edge), 0 10px 16px rgba(60, 40, 20, 0.22);
+
+  /* ---------- Focus ---------- */
+  --focus-ring: 0 0 0 2px var(--c-paper), 0 0 0 5px var(--c-focus);
+
+  /* ---------- Mouvement ---------- */
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 320ms;
+  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+
+  /* ---------- Gabarit ---------- */
+  --header-h: 64px;
+  --content-max: 1440px;
+  --page-pad-x: clamp(24px, 3vw, 48px);
+  --page-pad-y: 16px;
+  --panel-w: clamp(380px, 30vw, 480px);   /* panneau latéral des écrans à plateau */
+  --target-min: 44px;                     /* cible cliquable minimale */
+  --control-h: 52px;                      /* hauteur des boutons standards */
+  --control-h-lg: 64px;                   /* boutons primaires d'exercice */
+
+  /* Plateau : la plus grande taille possible en hauteur, bornée par la largeur disponible */
+  --board-size: clamp(
+    540px,
+    min(calc(100dvh - var(--header-h) - 2 * var(--page-pad-y)),
+        calc(100vw - var(--panel-w) - 2 * var(--page-pad-x) - var(--sp-6))),
+    900px
+  );
+  /* 15 cases + gouttière de coordonnées (0,6 case) */
+  --cell: calc(var(--board-size) / 15.6);
+  --rack-tile: clamp(48px, calc((var(--panel-w) - 2 * var(--sp-4) - 6 * var(--sp-2)) / 7), 64px);
+
+  /* ---------- Graphiques ---------- */
+  --chart-1: #2F4A6B;  /* série principale */
+  --chart-2: #A94A24;  /* comparaison */
+  --chart-3: #2F6B3A;
+  --chart-grid: #E6DDCF;
+  --chart-axis: #6B6257;
+
+  color-scheme: light;
+}
+
+/* ===== Tailles de texte : <html data-text-size="normal|grand|tres-grand"> ===== */
+html { font-size: 131.25%; }                                /* défaut = grand : 21 px */
+html[data-text-size="normal"]     { font-size: 112.5%; }    /* 18 px */
+html[data-text-size="grand"]      { font-size: 131.25%; }   /* 21 px */
+html[data-text-size="tres-grand"] { font-size: 150%; }      /* 24 px */
+/* En très grand, le panneau latéral s'élargit pour ne pas tronquer les consignes */
+html[data-text-size="tres-grand"] { --panel-w: clamp(420px, 34vw, 540px); }
+
+/* ===== Contraste élevé : <html data-contrast="high"> ===== */
+html[data-contrast="high"] {
+  --c-paper: #FFFFFF;
+  --c-paper-2: #F2F2F2;
+  --c-surface: #FFFFFF;
+  --c-ink: #000000;
+  --c-ink-2: #1F1B16;
+  --c-ink-3: #3A342C;
+  --c-line: #6B6257;
+  --c-line-strong: #000000;
+  --c-primary: #1B2D43;
+  --c-primary-hover: #0F1C2C;
+  --c-primary-soft: #D3DEEA;
+  --c-accent: #8A3515;
+  --c-success: #1E4F27;
+  --c-error: #8A1F17;
+  --c-warning: #5C3B00;
+  --c-focus: #0047AB;
+
+  --board-frame: #8C7B5E;
+  --board-gap: #3A342C;
+  --cell-bg: #FFFFFF;
+  --cell-ink: #3A342C;
+  --cell-mt: #8E2A1E;
+  --cell-md: #F0B49C;  --cell-md-ink: #000000;
+  --cell-lt: #0D4A63;
+  --cell-ld: #9CC8DC;  --cell-ld-ink: #000000;
+  --coord-ink: #000000;
+
+  --tile-bg: #FFE7B3;
+  --tile-bg-2: #FFE7B3;   /* pas de dégradé */
+  --tile-edge: #000000;
+  --tile-ink: #000000;
+  --tile-value-ink: #000000;
+  --tile-joker-ink: #0D4A63;
+
+  --sh-1: none; --sh-2: none; --sh-3: 0 0 0 2px #000;
+  --focus-ring: 0 0 0 3px #FFFFFF, 0 0 0 6px var(--c-focus);
+}
+html[data-contrast="high"] .mdl-tile { border: 2px solid #000; }
+html[data-contrast="high"] .mdl-card,
+html[data-contrast="high"] .mdl-btn--secondary { border-width: 2px; }
+
+/* ===== Mouvement réduit (préférence système OU réglage data-motion="reduced") ===== */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms; }
+}
+html[data-motion="reduced"] { --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms; }
+
+/* ===== Base ===== */
+html { background: var(--c-paper); color: var(--c-ink); font-family: var(--font-ui);
+       line-height: var(--lh-body); -webkit-font-smoothing: antialiased; }
+body { min-width: 1280px; margin: 0; }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r-sm); }

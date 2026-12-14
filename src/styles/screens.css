@@ -1,0 +1,814 @@
+/* =====================================================================
+   screens.css — mises en page propres à chaque écran
+   ===================================================================== */
+
+/* =====================================================================
+   Logo
+   ===================================================================== */
+.mdl-logo {
+  display: inline-block;
+  font-family: var(--font-logo);
+  font-weight: 600;
+  font-size: var(--fs-lg);
+  line-height: 1.1;
+  color: var(--c-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: 0.005em;
+}
+a.mdl-logo:hover {
+  color: var(--c-ink);
+  text-decoration: none;
+}
+.mdl-logo__x {
+  color: var(--c-accent);
+}
+.mdl-logo--big {
+  font-size: var(--fs-3xl);
+  line-height: 1.05;
+}
+
+/* =====================================================================
+   Premier lancement : /bienvenue
+   ===================================================================== */
+.mdl-welcome {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--sp-6) var(--page-pad-x);
+  background:
+    radial-gradient(ellipse at 20% 0%, var(--c-paper-2), transparent 60%),
+    var(--c-paper);
+}
+.mdl-welcome__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  width: 100%;
+  max-width: 760px;
+  padding: var(--sp-7);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-2);
+}
+.mdl-welcome__card > p {
+  margin: 0;
+}
+.mdl-welcome__tagline {
+  margin-top: calc(-1 * var(--sp-2)) !important;
+  color: var(--c-ink-2);
+  font-size: var(--fs-lg);
+}
+.mdl-welcome__h {
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-lg);
+}
+.mdl-welcome__card > .mdl-btn {
+  align-self: flex-start;
+  margin-top: var(--sp-3);
+}
+.mdl-welcome__card > .mdl-btn--primary.mdl-btn--lg {
+  min-width: 240px;
+}
+
+/* =====================================================================
+   Accueil
+   ===================================================================== */
+.mdl-home__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  margin-bottom: var(--sp-6);
+}
+.mdl-home__head h1 {
+  margin-bottom: var(--sp-2);
+}
+.mdl-home__head .mdl-lead {
+  margin: 0;
+}
+.mdl-home__date {
+  flex-shrink: 0;
+  margin: 0;
+  color: var(--c-ink-2);
+  font-size: var(--fs-lg);
+}
+.mdl-home__date::first-letter {
+  text-transform: uppercase;
+}
+
+/* Trois cartes égales, seules grandes actions de l'écran */
+.mdl-home__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+.mdl-homecard {
+  min-height: 300px;
+}
+.mdl-homecard > p {
+  color: var(--c-ink-2);
+}
+.mdl-homecard > p .mdl-badge {
+  margin-left: var(--sp-1);
+}
+.mdl-homecard__big {
+  color: var(--c-ink) !important;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+.mdl-homecard__mini {
+  display: flex;
+  justify-content: center;
+  padding: var(--sp-1) 0;
+}
+.mdl-mini-placeholder {
+  display: grid;
+  place-items: center;
+  width: 176px;
+  height: 176px;
+  border-radius: var(--r-sm);
+  background: var(--c-paper-2);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+.mdl-homecard__steps {
+  margin: 0;
+  padding-left: 1.3em;
+  color: var(--c-ink-2);
+}
+.mdl-homecard__steps > li + li {
+  margin-top: var(--sp-1);
+}
+.mdl-homecard .mdl-card__footer {
+  justify-content: stretch;
+}
+.mdl-homecard .mdl-card__footer > .mdl-btn {
+  flex: 1 1 auto;
+}
+
+/* Bandeaux (dimanche, semaine ODS) */
+.mdl-home__banner {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  margin-top: var(--sp-4);
+  border-left: 6px solid var(--c-accent);
+}
+.mdl-home__banner > .mdl-btn {
+  margin-left: auto;
+}
+
+.mdl-home__more {
+  margin-top: var(--sp-5);
+  color: var(--c-ink-2);
+  font-size: var(--fs-md);
+}
+.mdl-home__more a {
+  font-weight: var(--fw-bold);
+  margin: 0 var(--sp-1);
+}
+
+/* =====================================================================
+   Choix du niveau (puzzle du jour), cartes de configuration
+   ===================================================================== */
+.mdl-levelchoice .mdl-segmented {
+  margin-top: var(--sp-2);
+}
+.mdl-page--narrow > .mdl-card--hero {
+  margin-top: var(--sp-2);
+}
+.mdl-card--hero > .mdl-field {
+  margin-top: var(--sp-2);
+}
+
+/* =====================================================================
+   Ma séance
+   ===================================================================== */
+.mdl-seance > h1 {
+  margin-bottom: var(--sp-2);
+}
+.mdl-seance__steps {
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-1);
+  overflow: hidden;
+}
+.mdl-seance__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+}
+.mdl-seance__step + .mdl-seance__step {
+  border-top: 1px solid var(--c-line);
+}
+.mdl-seance__step > .mdl-btn {
+  flex-shrink: 0;
+  margin-top: -6px;
+}
+.mdl-seance__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+  font-family: var(--font-tile);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+.mdl-seance__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mdl-seance__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-4);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  padding-top: var(--sp-2);
+}
+.mdl-seance__min {
+  color: var(--c-ink-2);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-regular);
+  white-space: nowrap;
+}
+.mdl-seance__reason {
+  margin: var(--sp-1) 0 0;
+  color: var(--c-ink-2);
+}
+.mdl-seance__alts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+/* Étape faite : toujours lisible, marquée par la coche */
+.mdl-seance__step.is-done {
+  background: color-mix(in srgb, var(--c-success-soft) 45%, var(--c-surface));
+}
+.mdl-seance__step.is-done .mdl-seance__num {
+  background: var(--c-success);
+  color: var(--c-on-primary);
+}
+.mdl-seance__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-6);
+}
+
+/* Carte de transition entre deux étapes */
+.mdl-transition {
+  margin-top: var(--sp-6);
+}
+.mdl-transition h1 {
+  font-size: var(--fs-2xl);
+}
+
+/* =====================================================================
+   Mon carnet
+   ===================================================================== */
+.mdl-notebook__due {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4) var(--sp-5);
+  margin-bottom: var(--sp-5);
+  border-left: 6px solid var(--c-primary);
+}
+.mdl-notebook__due > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+.mdl-notebook__due .mdl-homecard__big {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+}
+
+/* =====================================================================
+   Parcours de vocabulaire (paliers)
+   ===================================================================== */
+.mdl-paliers {
+  display: flex;
+  gap: var(--sp-4);
+  margin-top: var(--sp-3);
+  padding: var(--sp-1) var(--sp-1) var(--sp-3);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+.mdl-palier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  flex: 0 0 max(220px, 10.5em);
+  min-height: 200px;
+  padding: var(--sp-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-1);
+  scroll-snap-align: start;
+}
+.mdl-palier__title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  overflow-wrap: break-word;
+}
+.mdl-palier .mdl-progress {
+  margin-top: var(--sp-1);
+}
+.mdl-palier .mdl-progress__track {
+  min-width: 40px;
+}
+.mdl-palier > .mdl-badge {
+  align-self: flex-start;
+}
+.mdl-palier > .mdl-btn {
+  margin-top: auto;
+  width: 100%;
+  min-height: var(--target-min);
+  padding-inline: var(--sp-3);
+}
+/* Verrouillé : lisible, pas de grisé sur gris */
+.mdl-palier.is-locked {
+  background: var(--c-paper-2);
+  border-style: dashed;
+  border-color: var(--c-line-strong);
+  box-shadow: none;
+}
+.mdl-palier.is-locked .mdl-palier__title {
+  color: var(--c-ink-2);
+}
+.mdl-palier__lock {
+  margin: 0;
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+}
+.mdl-palier.is-locked > .mdl-link {
+  margin-top: auto;
+  align-self: flex-start;
+  min-height: var(--target-min);
+}
+
+/* Liste des mots d'un palier */
+.mdl-wordlist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5em, 1fr));
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mdl-wordlist__w {
+  width: 100%;
+  min-height: var(--target-min);
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font-family: var(--font-tile);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-align: left;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.mdl-wordlist__w:hover {
+  background: var(--c-primary-soft);
+  border-color: var(--c-primary);
+}
+.mdl-wordlist__w.is-mastered {
+  background: var(--c-success-soft);
+  border-color: color-mix(in srgb, var(--c-success) 45%, transparent);
+  color: var(--c-success);
+}
+
+/* =====================================================================
+   Tous les exercices
+   ===================================================================== */
+.mdl-excards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+  margin-top: var(--sp-3);
+}
+@media (min-width: 1600px) {
+  .mdl-excards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.mdl-excard {
+  min-height: 240px;
+}
+.mdl-excard__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+.mdl-excard h3 {
+  margin: 0;
+  font-size: var(--fs-xl);
+}
+.mdl-excard .mdl-card__footer {
+  justify-content: flex-start;
+}
+
+/* =====================================================================
+   Duplicate express
+   ===================================================================== */
+.mdl-dup__score {
+  margin: 0;
+  color: var(--c-ink-2);
+  font-size: var(--fs-md);
+}
+.mdl-dup__score strong {
+  color: var(--c-ink);
+}
+.mdl-dup__table td,
+.mdl-dup__table th {
+  padding: var(--sp-2) var(--sp-3);
+}
+.mdl-dup__table td:first-child {
+  font-family: var(--font-tile);
+  color: var(--c-ink-2);
+}
+.mdl-dup__table td:last-child {
+  white-space: nowrap;
+}
+
+/* Où sont passés les points manquants : barres horizontales */
+.mdl-losses > h2 {
+  margin-bottom: var(--sp-2);
+}
+.mdl-losses__table th[scope="row"] {
+  width: 32%;
+}
+.mdl-losses__table td.is-num {
+  width: 8em;
+  font-weight: var(--fw-bold);
+}
+.mdl-losses__barcell {
+  white-space: nowrap;
+}
+.mdl-losses__bar {
+  display: inline-block;
+  max-width: calc(100% - 7em);
+  height: 16px;
+  margin-right: var(--sp-3);
+  border-radius: var(--r-pill);
+  background: var(--chart-1);
+  vertical-align: middle;
+}
+
+/* =====================================================================
+   Puzzles de Classique
+   ===================================================================== */
+.mdl-classique__scores {
+  margin: 0;
+  font-size: var(--fs-md);
+  line-height: 1.5;
+}
+.mdl-classique__rack,
+.mdl-hotspots__rack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.mdl-classique__themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.mdl-classique__themes:empty {
+  display: none;
+}
+
+/* Options en cartes radio */
+.mdl-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.mdl-option {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-3) var(--sp-4);
+  border: 2px solid var(--c-line);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font-size: var(--fs-md);
+  text-align: left;
+  line-height: 1.35;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+.mdl-option:not(:disabled):hover {
+  border-color: var(--c-line-strong);
+  background: var(--c-paper);
+}
+.mdl-option:disabled {
+  cursor: default;
+}
+.mdl-option:focus-visible {
+  border-radius: var(--r-lg);
+}
+.mdl-option.is-selected {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+}
+.mdl-option.is-best {
+  border-color: var(--c-success);
+  box-shadow: inset 0 0 0 1px var(--c-success);
+}
+.mdl-option.is-selected.is-best {
+  background: var(--c-success-soft);
+}
+.mdl-option__letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--c-primary);
+  border-radius: 50%;
+  color: var(--c-primary);
+  font-family: var(--font-tile);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+.mdl-option.is-selected .mdl-option__letter {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+.mdl-option.is-best .mdl-option__letter {
+  border-color: var(--c-success);
+}
+.mdl-option.is-selected.is-best .mdl-option__letter {
+  background: var(--c-success);
+}
+.mdl-option__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+  padding-top: 0.45em;
+  overflow-wrap: break-word;
+}
+.mdl-option__main > span:first-child {
+  font-weight: var(--fw-bold);
+}
+.mdl-option__leave {
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+.mdl-option__verdict {
+  margin-top: var(--sp-1);
+}
+.mdl-option__explain {
+  display: block;
+  margin-top: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  color: var(--c-ink);
+}
+
+/* =====================================================================
+   Chasse aux cases chaudes
+   ===================================================================== */
+.mdl-hotspots__picks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mdl-hotspots__picks > li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target-min);
+  font-size: var(--fs-lg);
+}
+.mdl-hotspots__picks .mdl-mono {
+  font-weight: var(--fw-bold);
+}
+.mdl-hotspots__picks .mdl-btn {
+  min-height: var(--target-min);
+  font-size: var(--fs-md);
+}
+.mdl-hotspots__zones {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mdl-hotspots__zones .mdl-movelist__row {
+  line-height: 1.35;
+}
+
+/* =====================================================================
+   Analyse d'après-partie
+   ===================================================================== */
+.mdl-analyse__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-4);
+}
+.mdl-analyse__form > .mdl-field {
+  flex: 1 1 360px;
+}
+.mdl-analyse__form > .mdl-btn {
+  min-height: 64px;
+}
+.mdl-analyse > .mdl-card > .mdl-status {
+  margin-top: var(--sp-1);
+}
+.mdl-analyse > .mdl-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin-top: var(--sp-6);
+}
+.mdl-analyse > .mdl-section > .mdl-btn,
+.mdl-analyse > .mdl-section > .mdl-check {
+  align-self: flex-start;
+}
+.mdl-analyse > .mdl-section > .mdl-tabs {
+  margin: 0;
+}
+.mdl-analyse__hunt {
+  padding: var(--sp-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+}
+
+/* =====================================================================
+   Ma progression
+   ===================================================================== */
+.mdl-progression .mdl-page__head--row .mdl-segmented {
+  flex-shrink: 0;
+}
+.mdl-profile {
+  margin: 0;
+  padding-left: 1.4em;
+}
+.mdl-profile > li {
+  padding: var(--sp-1) 0;
+  font-weight: var(--fw-bold);
+}
+.mdl-profile > li .mdl-hint {
+  font-weight: var(--fw-regular);
+}
+.mdl-milestones {
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mdl-milestones > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-2);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--c-line);
+  color: var(--c-ink-2);
+}
+.mdl-milestones > li:last-child {
+  border-bottom: 0;
+}
+.mdl-milestones > li > span[aria-hidden] {
+  display: inline-block;
+  width: 1.4em;
+  font-weight: var(--fw-bold);
+  text-align: center;
+  color: var(--c-ink-2);
+}
+.mdl-milestones > li.is-done {
+  color: var(--c-ink);
+}
+.mdl-milestones > li.is-done > span[aria-hidden] {
+  color: var(--c-success);
+}
+
+/* =====================================================================
+   Réglages : libellé à gauche, contrôle à droite
+   ===================================================================== */
+.mdl-page--settings .mdl-card > h2 {
+  margin-bottom: var(--sp-1);
+}
+.mdl-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: var(--sp-2) var(--sp-5);
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--c-line);
+}
+.mdl-card > h2 + .mdl-setting {
+  border-top: 0;
+}
+.mdl-setting__label {
+  min-width: 0;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+.mdl-setting__label .mdl-hint {
+  display: block;
+  margin-top: var(--sp-1);
+  line-height: 1.35;
+}
+.mdl-setting__control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  min-width: 0;
+}
+.mdl-setting__control > .mdl-hint {
+  flex-basis: 100%;
+}
+/* En « Très grand », le libellé passe au-dessus du contrôle */
+html[data-text-size="tres-grand"] .mdl-setting {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mdl-page--settings .mdl-card > .mdl-row {
+  margin-top: var(--sp-1);
+}
+
+/* =====================================================================
+   Atelier
+   ===================================================================== */
+.mdl-atelier .mdl-section > .mdl-row:first-child {
+  justify-content: space-between;
+  margin-bottom: var(--sp-3);
+}
+.mdl-atelier .mdl-section > .mdl-row:first-child > h2 {
+  margin: 0;
+}
+.mdl-atelier .mdl-card > .mdl-row {
+  align-items: flex-end;
+}
+.mdl-atelier .mdl-table td {
+  overflow-wrap: break-word;
+}
+/* Éditeur : même gabarit que les écrans à plateau */
+.mdl-atelier__editor .mdl-ex__panelbody .mdl-field {
+  width: 100%;
+}
+.mdl-atelier__editor .mdl-ex__panelbody .mdl-segmented__opt {
+  flex: 1 1 auto;
+}
+
+/* =====================================================================
+   Compléments
+   ===================================================================== */
+/* Accueil : conteneur de page (aucun réglage propre au-delà de .mdl-page) */
+.mdl-home {
+  padding-top: var(--sp-6);
+}
+/* Coordonnées : lignes alignées à droite près de la grille, colonnes en bas */
+.mdl-board__coord--row {
+  justify-content: center;
+}
+.mdl-board__coord--col {
+  align-items: center;
+}

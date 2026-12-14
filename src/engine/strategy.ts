@@ -108,13 +108,14 @@ export function explainOption(o: StrategicOption, board: string): string[] {
   return out;
 }
 
-export function buildStrategicChoices(_dawg: Dawg, board: string, rack: string, moves: Move[]): StrategicOption[] {
+/** `bagCount` : lettres restant dans le sac ; l'échange n'est permis que s'il en reste au moins 7. */
+export function buildStrategicChoices(_dawg: Dawg, board: string, rack: string, moves: Move[], bagCount = 100): StrategicOption[] {
   const evaluated = moves.slice(0, 400).map((m) => evaluateMove(board, rack, m));
   const byScore = evaluated[0];
   const byEquity = [...evaluated].sort((a, b) => b.equity - a.equity)[0];
   const safe = [...evaluated].filter((o) => o.opened === 0).sort((a, b) => b.equity - a.equity)[0];
   const greedyLeave = [...evaluated].sort((a, b) => b.leaveValue - a.leaveValue || b.score - a.score)[0];
-  const exch = bestExchange(rack);
+  const exch = bagCount >= 7 ? bestExchange(rack) : undefined;
   const options: StrategicOption[] = [];
   const add = (o?: StrategicOption) => {
     if (!o) return;

@@ -1,0 +1,2809 @@
+/* =====================================================================
+   components.css — composants partagés
+   Boutons, cartes, badges, retours, barres, contrôles, plateau, pions,
+   chevalet, coquille d'exercice, corrigé, mini-jeux de mots…
+   Les durées d'animation passent toutes par --dur-* : elles tombent à 0
+   en mouvement réduit (préférence système ou data-motion="reduced").
+   ===================================================================== */
+
+/* =====================================================================
+   1. Boutons
+   ===================================================================== */
+.mdl-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: var(--control-h);
+  padding: var(--sp-1) var(--sp-5);
+  border: 2px solid transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--c-primary);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  max-width: 100%;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+.mdl-btn:focus-visible {
+  border-radius: var(--r-md);
+}
+.mdl-btn:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+/* Primaire : une seule par écran */
+.mdl-btn--primary {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  border-color: var(--c-primary);
+}
+.mdl-btn--primary:not(:disabled):hover {
+  background: var(--c-primary-hover);
+  border-color: var(--c-primary-hover);
+}
+.mdl-btn--primary:not(:disabled):active {
+  background: var(--c-primary-active);
+  border-color: var(--c-primary-active);
+}
+
+/* Secondaire */
+.mdl-btn--secondary {
+  background: var(--c-surface);
+  color: var(--c-primary);
+  border-color: var(--c-primary);
+}
+.mdl-btn--secondary:not(:disabled):hover {
+  background: var(--c-primary-soft);
+}
+
+/* Discret */
+.mdl-btn--ghost {
+  background: transparent;
+  color: var(--c-primary);
+  padding-inline: var(--sp-4);
+}
+.mdl-btn--ghost:not(:disabled):hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: color-mix(in srgb, var(--c-primary-soft) 60%, transparent);
+}
+
+/* Danger (toujours suivi d'une confirmation) */
+.mdl-btn--danger {
+  background: var(--c-surface);
+  color: var(--c-error);
+  border-color: var(--c-error);
+}
+.mdl-btn--danger:not(:disabled):hover {
+  background: var(--c-error-soft);
+}
+
+/* Tailles */
+.mdl-btn--md {
+  min-height: var(--control-h);
+}
+.mdl-btn--lg {
+  min-height: var(--control-h-lg);
+  padding-inline: var(--sp-6);
+  font-size: var(--fs-lg);
+}
+.mdl-btn--icon {
+  width: var(--control-h);
+  min-width: var(--control-h);
+  height: var(--control-h);
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* États */
+.mdl-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.mdl-btn[aria-busy="true"] {
+  cursor: progress;
+}
+
+.mdl-spinner {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 3px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: mdl-spin calc(var(--dur-slow) * 2.5) linear infinite;
+}
+@keyframes mdl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Raccourci clavier affiché */
+.mdl-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6em;
+  padding: 2px 6px;
+  margin-left: var(--sp-1);
+  border-radius: 4px;
+  border: 1px solid var(--c-line);
+  background: var(--c-paper-2);
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-regular);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.mdl-btn--primary .mdl-kbd {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+.mdl-btn--ghost .mdl-kbd {
+  background: var(--c-paper-2);
+}
+
+/* =====================================================================
+   2. Cartes
+   ===================================================================== */
+.mdl-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+  padding: var(--sp-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-1);
+}
+.mdl-card > h1,
+.mdl-card > h2,
+.mdl-card > h3,
+.mdl-card > p {
+  margin: 0;
+}
+.mdl-card--hero {
+  padding: var(--sp-6);
+  gap: var(--sp-4);
+}
+.mdl-card--link {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.mdl-card--link:hover {
+  box-shadow: var(--sh-2);
+  border-color: var(--c-line-strong);
+}
+
+.mdl-card__eyebrow {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--c-ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: var(--lh-tight);
+}
+.mdl-card__title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+.mdl-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+  margin-top: auto;
+  padding-top: var(--sp-2);
+}
+/* Dans une carte de configuration, l'action principale se lit mieux à gauche */
+.mdl-card--hero > .mdl-card__footer {
+  justify-content: flex-start;
+}
+
+/* =====================================================================
+   3. Badges
+   ===================================================================== */
+.mdl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  font-style: normal;
+  line-height: 1.1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: var(--c-paper-2);
+  color: var(--c-ink-2);
+}
+.mdl-badge--neutral {
+  background: var(--c-paper-2);
+  color: var(--c-ink-2);
+}
+.mdl-badge--info {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+.mdl-badge--success {
+  background: var(--c-success-soft);
+  color: var(--c-success);
+}
+.mdl-badge--error {
+  background: var(--c-error-soft);
+  color: var(--c-error);
+}
+.mdl-badge--warning {
+  background: var(--c-warning-soft);
+  color: var(--c-warning);
+}
+.mdl-badge--ods-in {
+  background: var(--c-success-soft);
+  color: var(--c-success);
+  border-color: color-mix(in srgb, var(--c-success) 35%, transparent);
+}
+.mdl-badge--ods-out {
+  background: var(--c-error-soft);
+  color: var(--c-error);
+  border-color: color-mix(in srgb, var(--c-error) 35%, transparent);
+}
+.mdl-badge--level {
+  background: transparent;
+  color: var(--c-primary);
+  border-color: var(--c-primary);
+}
+.mdl-badge--joker {
+  background: var(--c-surface);
+  color: var(--tile-joker-ink);
+  border-color: var(--tile-joker-ink);
+}
+
+/* =====================================================================
+   4. Retour en ligne (Feedback) et ligne d'état
+   ===================================================================== */
+.mdl-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  min-height: 56px;
+  min-width: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  border-left: 6px solid var(--c-primary);
+  background: var(--c-paper-2);
+  color: var(--c-ink);
+  overflow-wrap: break-word;
+}
+.mdl-feedback > div {
+  min-width: 0;
+  flex: 1;
+  padding-top: 1px;
+}
+.mdl-feedback strong {
+  display: inline;
+  font-size: var(--fs-md);
+}
+.mdl-feedback__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  font-family: var(--font-tile);
+  font-size: 17px;
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+.mdl-feedback__body {
+  margin-top: var(--sp-1);
+  color: var(--c-ink-2);
+}
+.mdl-feedback--success {
+  background: var(--c-success-soft);
+  border-left-color: var(--c-success);
+}
+.mdl-feedback--success .mdl-feedback__icon {
+  background: var(--c-success);
+}
+.mdl-feedback--error {
+  background: var(--c-error-soft);
+  border-left-color: var(--c-error);
+}
+.mdl-feedback--error .mdl-feedback__icon {
+  background: var(--c-error);
+}
+.mdl-feedback--info {
+  background: var(--c-paper-2);
+  border-left-color: var(--c-primary);
+}
+
+/* Ligne d'état : hauteur réservée pour que rien ne saute sous la souris */
+.mdl-status {
+  display: flex;
+  align-items: center;
+  min-height: 1.6em;
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--c-ink-2);
+  overflow-wrap: break-word;
+}
+.mdl-status--info {
+  color: var(--c-ink-2);
+}
+.mdl-status--success {
+  color: var(--c-success);
+  font-weight: var(--fw-bold);
+}
+.mdl-status--error {
+  color: var(--c-error);
+  font-weight: var(--fw-bold);
+}
+
+/* Indices pris */
+.mdl-hints {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4) var(--sp-3) var(--sp-6);
+  background: var(--c-paper-2);
+  border-left: 4px solid var(--c-primary);
+  border-radius: var(--r-md);
+  font-size: var(--fs-md);
+}
+.mdl-hints li + li {
+  margin-top: var(--sp-1);
+}
+
+/* =====================================================================
+   5. Barres de progression
+   ===================================================================== */
+.mdl-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.mdl-progress__track {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  min-width: 60px;
+  height: 12px;
+  border-radius: var(--r-pill);
+  background: var(--c-line);
+}
+.mdl-progress__fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--c-primary);
+  transition: width var(--dur-slow) var(--ease);
+}
+/* Repère de déblocage (90 %) */
+.mdl-progress__mark {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--c-ink);
+  transform: translateX(-50%);
+}
+.mdl-progress__label {
+  flex-shrink: 0;
+  color: var(--c-ink-2);
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Barre d'étapes (séance, dimanche, duplicate) */
+.mdl-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+.mdl-steps__label {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-2);
+  line-height: var(--lh-tight);
+}
+.mdl-steps__row {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.mdl-steps__seg {
+  flex: 0 1 40px;
+  min-width: 6px;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--c-line);
+}
+.mdl-steps__seg.is-done {
+  background: var(--c-primary);
+}
+.mdl-steps__seg.is-current {
+  background: color-mix(in srgb, var(--c-primary) 40%, var(--c-surface));
+  box-shadow: inset 0 0 0 1.5px var(--c-primary);
+}
+
+/* =====================================================================
+   6. Contrôle segmenté (boutons radio stylés)
+   ===================================================================== */
+.mdl-segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.mdl-segmented__opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: var(--control-h);
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--c-surface);
+  border: 2px solid var(--c-line-strong);
+  border-radius: var(--r-md);
+  color: var(--c-ink);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+.mdl-segmented__opt:hover {
+  border-color: var(--c-primary);
+  background: color-mix(in srgb, var(--c-primary-soft) 50%, var(--c-surface));
+}
+/* Le vrai bouton radio est caché visuellement mais reste focalisable */
+.mdl-segmented__opt > input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.mdl-segmented__opt:has(input:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+.mdl-segmented__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+/* Pastille radio : la forme change avec l'état (pas seulement la couleur) */
+.mdl-segmented__label::before {
+  content: "";
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--c-line-strong);
+  background: var(--c-surface);
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.mdl-segmented__help {
+  display: block;
+  padding-left: calc(18px + var(--sp-2));
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  color: var(--c-ink-2);
+  line-height: var(--lh-tight);
+}
+.mdl-segmented__opt.is-active {
+  background: var(--c-primary-soft);
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+.mdl-segmented__opt.is-active .mdl-segmented__label::before {
+  border-color: var(--c-primary);
+  background: radial-gradient(circle, var(--c-primary) 0 4px, var(--c-surface) 5px);
+}
+.mdl-segmented__opt.is-active .mdl-segmented__help {
+  color: var(--c-ink-2);
+}
+/* Options avec une ligne d'aide : cartes égales */
+.mdl-segmented:has(.mdl-segmented__help) .mdl-segmented__opt {
+  flex: 1 1 180px;
+  justify-content: flex-start;
+  padding-block: var(--sp-3);
+}
+
+/* =====================================================================
+   7. Interrupteur (Switch)
+   ===================================================================== */
+.mdl-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--c-line);
+}
+.mdl-card > h2 + .mdl-switch-row {
+  border-top: 0;
+}
+.mdl-switch-row__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+.mdl-switch-row__label .mdl-hint {
+  display: block;
+  margin-top: 2px;
+}
+
+.mdl-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-shrink: 0;
+  min-height: var(--target-min);
+  padding: var(--sp-1);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--c-ink-2);
+  cursor: pointer;
+}
+.mdl-switch__track {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 56px;
+  height: 32px;
+  border-radius: var(--r-pill);
+  background: var(--c-line-strong);
+  transition: background-color var(--dur) var(--ease);
+}
+.mdl-switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--c-surface);
+  box-shadow: var(--sh-1);
+  transition: transform var(--dur) var(--ease);
+}
+.mdl-switch__state {
+  min-width: 6.2em;
+  text-align: left;
+  font-size: var(--fs-md);
+}
+.mdl-switch.is-on .mdl-switch__track {
+  background: var(--c-primary);
+}
+.mdl-switch.is-on .mdl-switch__thumb {
+  transform: translateX(24px);
+}
+.mdl-switch.is-on .mdl-switch__state {
+  color: var(--c-primary);
+  font-weight: var(--fw-bold);
+}
+
+/* =====================================================================
+   8. État vide, squelette
+   ===================================================================== */
+.mdl-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  max-width: 640px;
+  margin: var(--sp-6) auto;
+  padding: var(--sp-6);
+  text-align: center;
+}
+.mdl-empty > h2 {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-xl);
+}
+.mdl-empty > p {
+  margin: 0;
+  color: var(--c-ink-2);
+}
+
+.mdl-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-2) 0;
+}
+.mdl-skeleton__line {
+  height: 1em;
+  border-radius: var(--r-sm);
+  background: var(--c-paper-2);
+  animation: mdl-pulse calc(var(--dur-slow) * 5) ease-in-out infinite alternate;
+}
+@keyframes mdl-pulse {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+/* =====================================================================
+   9. Modale
+   ===================================================================== */
+.mdl-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-6);
+  background: var(--c-overlay);
+  overflow-y: auto;
+  animation: mdl-fade var(--dur) var(--ease);
+}
+.mdl-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 100%);
+  max-height: calc(100dvh - 2 * var(--sp-6));
+  padding: var(--sp-6);
+  background: var(--c-surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-3);
+  animation: mdl-rise var(--dur) var(--ease);
+}
+.mdl-modal--lg {
+  width: min(880px, 100%);
+}
+.mdl-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+.mdl-modal__head h2 {
+  margin: 0;
+  padding-top: var(--sp-2);
+  font-size: var(--fs-xl);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.mdl-modal__close {
+  flex-shrink: 0;
+  margin: 0 calc(-1 * var(--sp-3)) 0 0;
+}
+.mdl-modal__body {
+  min-height: 0;
+  overflow-y: auto;
+  font-size: var(--fs-md);
+  overflow-wrap: break-word;
+}
+.mdl-modal__body > :last-child {
+  margin-bottom: 0;
+}
+.mdl-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+}
+
+@keyframes mdl-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes mdl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Grille « Lettre du joker » : 7 colonnes de 56 px */
+.mdl-jokergrid {
+  display: grid;
+  grid-template-columns: repeat(7, 56px);
+  gap: var(--sp-2);
+  justify-content: center;
+  margin: var(--sp-2) 0;
+}
+.mdl-jokergrid__btn {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 2px solid var(--c-line-strong);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+  color: var(--tile-joker-ink);
+  font-family: var(--font-tile);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.mdl-jokergrid__btn:hover {
+  background: var(--c-primary-soft);
+  border-color: var(--c-primary);
+}
+
+/* =====================================================================
+   10. Onglets
+   ===================================================================== */
+.mdl-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-1);
+  margin: var(--sp-4) 0;
+  border-bottom: 1px solid var(--c-line);
+}
+.mdl-tabs__tab {
+  min-height: var(--control-h);
+  padding: 0 20px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  background: none;
+  color: var(--c-ink-2);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-regular);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+.mdl-tabs__tab:hover {
+  background: var(--c-primary-soft);
+  color: var(--c-ink);
+}
+.mdl-tabs__tab.is-active {
+  color: var(--c-ink);
+  font-weight: var(--fw-bold);
+  border-bottom-color: var(--c-primary);
+}
+.mdl-tabs__tab:focus-visible {
+  border-radius: var(--r-md) var(--r-md) 0 0;
+}
+
+/* =====================================================================
+   11. Grille de lettres A-Z (13 × 2 boutons de 56 px)
+   ===================================================================== */
+.mdl-lettergrid {
+  display: grid;
+  grid-template-columns: repeat(13, 56px);
+  gap: var(--sp-2);
+  justify-content: center;
+  margin: var(--sp-3) 0;
+}
+/* Place pour le libellé « oubliée » sous les lettres manquées */
+.mdl-lettergrid:has(.is-missed) {
+  row-gap: calc(var(--sp-2) + 1.3em);
+  margin-bottom: calc(var(--sp-3) + 1.3em);
+}
+.mdl-lettergrid__btn {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 2px solid var(--c-line-strong);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font-family: var(--font-tile);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+.mdl-lettergrid__btn:not(:disabled):hover {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+}
+/* Après vérification, la grille reste parfaitement lisible */
+.mdl-lettergrid__btn:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.mdl-lettergrid__btn.is-selected {
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+  color: var(--c-on-primary);
+}
+.mdl-lettergrid__btn.is-selected:not(:disabled):hover {
+  background: var(--c-primary-hover);
+}
+/* Coche en coin : la couleur ne porte jamais seule l'information */
+.mdl-lettergrid__btn.is-selected:not(.is-good):not(.is-bad)::after {
+  content: "✓";
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 13px;
+  line-height: 1;
+}
+.mdl-lettergrid__mark {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 14px;
+  line-height: 1;
+}
+.mdl-lettergrid__btn.is-good {
+  background: var(--c-success);
+  border-color: var(--c-success);
+  color: var(--c-on-primary);
+}
+.mdl-lettergrid__btn.is-bad {
+  background: var(--c-error-soft);
+  border-color: var(--c-error);
+  color: var(--c-error);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.mdl-lettergrid__btn.is-bad .mdl-lettergrid__mark {
+  text-decoration: none;
+}
+.mdl-lettergrid__btn.is-missed {
+  background: var(--c-surface);
+  border: 3px dashed var(--c-primary);
+  color: var(--c-primary);
+}
+.mdl-lettergrid__btn.is-missed::after {
+  content: "oubliée";
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+  color: var(--c-primary);
+  white-space: nowrap;
+}
+
+/* =====================================================================
+   12. Toast
+   ===================================================================== */
+.mdl-toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--sp-5);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: max-content;
+  max-width: min(560px, calc(100vw - 2 * var(--sp-5)));
+  padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-5);
+  background: var(--c-ink);
+  color: var(--c-paper);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-3);
+  font-size: var(--fs-md);
+  transform: translateX(-50%);
+  animation: mdl-toast-in var(--dur) var(--ease);
+}
+.mdl-toast > span[aria-hidden] {
+  flex-shrink: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+.mdl-toast > span:not([aria-hidden]) {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.mdl-toast__undo {
+  flex-shrink: 0;
+  min-height: var(--target-min);
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--c-accent-soft);
+  font-weight: var(--fw-bold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mdl-toast__close {
+  flex-shrink: 0;
+  width: var(--target-min);
+  height: var(--target-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--c-paper);
+  font-size: 24px;
+  line-height: 1;
+}
+.mdl-toast__undo:hover,
+.mdl-toast__close:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+@keyframes mdl-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+}
+
+/* =====================================================================
+   13. Chronomètre (jamais rouge, jamais clignotant)
+   ===================================================================== */
+.mdl-timer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-3);
+  min-width: 0;
+}
+.mdl-timer__text {
+  min-width: 3.2em;
+  font-family: var(--font-tile);
+  font-weight: 500;
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-ink-2);
+  white-space: nowrap;
+}
+.mdl-timer__track {
+  position: relative;
+  flex: 1 1 120px;
+  min-width: 80px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--c-line);
+  overflow: hidden;
+}
+.mdl-timer__fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--c-primary) 70%, transparent);
+  transition: width calc(var(--dur) * 1.25) linear, background-color var(--dur-slow) var(--ease);
+}
+.mdl-timer__fill.is-low {
+  background: color-mix(in srgb, var(--c-warning) 70%, transparent);
+}
+.mdl-timer .mdl-btn {
+  min-height: var(--target-min);
+  padding-inline: var(--sp-4);
+}
+
+/* =====================================================================
+   14. Pions (Tile)
+   --t = côté du pion ; la lettre et la valeur en découlent.
+   ===================================================================== */
+.mdl-tile {
+  --t: 56px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--t);
+  height: var(--t);
+  border-radius: var(--r-sm);
+  background: linear-gradient(180deg, var(--tile-bg), var(--tile-bg-2));
+  box-shadow: var(--sh-tile);
+  color: var(--tile-ink);
+  font-family: var(--font-tile);
+  line-height: 1;
+  user-select: none;
+  vertical-align: middle;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease),
+    opacity var(--dur-fast) var(--ease);
+}
+.mdl-tile__letter {
+  font-size: calc(var(--t) * 0.58);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+.mdl-tile__value {
+  position: absolute;
+  right: 6%;
+  bottom: 5%;
+  font-size: max(11px, calc(var(--t) * 0.26));
+  font-weight: 500;
+  color: var(--tile-value-ink);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.mdl-tile__mark {
+  position: absolute;
+  top: 4%;
+  right: 6%;
+  font-family: var(--font-ui);
+  font-size: max(12px, calc(var(--t) * 0.28));
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+
+/* Tailles */
+.mdl-tile--word {
+  --t: 56px;
+}
+.mdl-tile--sm {
+  --t: 32px;
+}
+.mdl-tile--sm .mdl-tile__value {
+  font-size: 10px;
+  right: 3px;
+  bottom: 2px;
+}
+.mdl-tile--rack {
+  --t: var(--rack-tile);
+}
+/* Sur le plateau : le pion remplit exactement la case */
+.mdl-tile--board {
+  --t: var(--bcell, var(--cell));
+  box-shadow: inset 0 -2px 0 var(--tile-edge);
+}
+.mdl-cell > .mdl-tile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+}
+
+/* Joker : lettre couleur joker, pastille en haut à gauche, pas de valeur */
+.mdl-tile--joker .mdl-tile__letter {
+  color: var(--tile-joker-ink);
+}
+.mdl-tile__dot {
+  position: absolute;
+  top: 9%;
+  left: 9%;
+  width: 18%;
+  height: 18%;
+  min-width: 4px;
+  min-height: 4px;
+  border-radius: 50%;
+  background: var(--tile-joker-ink);
+}
+/* Joker non attribué (chevalet) */
+.mdl-tile--blank .mdl-tile__letter {
+  color: var(--c-ink-3);
+  font-size: calc(var(--t) * 0.4);
+}
+
+/* Provisoire (posé ce tour) */
+.mdl-tile--new {
+  background: var(--tile-new-bg);
+  box-shadow: inset 0 0 0 3px var(--tile-new-border), var(--sh-tile);
+}
+.mdl-cell > .mdl-tile--new {
+  box-shadow: inset 0 0 0 3px var(--tile-new-border), 0 3px 6px rgba(60, 40, 20, 0.25);
+  z-index: 1;
+}
+/* Dernière pose */
+.mdl-tile--last {
+  box-shadow: inset 0 0 0 3px var(--tile-last-ring), inset 0 -2px 0 var(--tile-edge);
+}
+/* Fantôme (coup survolé du corrigé, aperçu de notation, échange au chevalet) */
+.mdl-tile--ghost {
+  background: var(--tile-ghost-bg);
+  color: var(--tile-ghost-ink);
+  border: 2px dashed var(--tile-ghost-border);
+  box-shadow: none;
+}
+.mdl-tile--ghost .mdl-tile__value {
+  color: var(--tile-ghost-ink);
+}
+/* Sélectionné (chevalet, clic) */
+.mdl-tile--selected {
+  transform: translateY(-6px);
+  box-shadow: var(--sh-tile-lift), var(--focus-ring);
+}
+/* Juste / faux */
+.mdl-tile--ok {
+  border: 2px solid var(--c-success);
+}
+.mdl-tile--ok .mdl-tile__mark {
+  color: var(--c-success);
+}
+.mdl-tile--ko {
+  border: 2px solid var(--c-error);
+}
+.mdl-tile--ko .mdl-tile__mark {
+  color: var(--c-error);
+}
+/* Glissé */
+.mdl-tile--dragging {
+  opacity: 0.5;
+}
+/* Lettre « en plus » (7 + 1) : liseré terracotta et espace de 16 px */
+.mdl-tile--extra {
+  box-shadow: inset 0 0 0 3px var(--c-accent), var(--sh-tile);
+}
+.mdl-tile:not(.mdl-tile--extra) + .mdl-tile--extra {
+  margin-left: var(--sp-4);
+}
+
+/* Mot affiché en petits pions */
+.mdl-tileword {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  vertical-align: middle;
+}
+
+/* =====================================================================
+   15. Plateau
+   Grille de 16 × 16 : la 1re ligne / colonne est la gouttière des
+   coordonnées (0,6 case). --bcell = côté réel d'une case.
+   ===================================================================== */
+.mdl-board {
+  --b-frame: 8px;
+  --b-gap: 2px;
+  --bcell: calc((var(--board-size) - 2 * var(--b-frame) - 15 * var(--b-gap)) / 15.6);
+  display: grid;
+  grid-template-columns: calc(var(--bcell) * 0.6) repeat(15, var(--bcell));
+  grid-template-rows: calc(var(--bcell) * 0.6) repeat(15, var(--bcell));
+  gap: var(--b-gap);
+  flex-shrink: 0;
+  width: var(--board-size);
+  height: var(--board-size);
+  padding: var(--b-frame);
+  background: var(--board-frame);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-2);
+  user-select: none;
+  transition: filter var(--dur) var(--ease);
+}
+.mdl-board:focus-visible {
+  border-radius: var(--r-md);
+}
+
+/* Pause du chronomètre : on ne cherche pas pendant la pause */
+.mdl-board.is-blurred {
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.mdl-board__corner {
+  border-radius: var(--r-sm);
+}
+.mdl-board__coord {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 4px;
+  color: var(--coord-ink);
+  font-family: var(--font-tile);
+  font-weight: 500;
+  font-size: max(12px, calc(var(--bcell) * 0.34));
+  line-height: 1;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.mdl-board__coord.is-active {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+  font-weight: var(--fw-bold);
+}
+
+/* Petit plateau d'aperçu (carte d'accueil) */
+.mdl-board--mini {
+  --board-size: 176px;
+  --b-frame: 4px;
+  --b-gap: 1px;
+  border-radius: var(--r-sm);
+  box-shadow: var(--sh-1);
+  pointer-events: none;
+}
+.mdl-board--mini .mdl-board__coord {
+  font-size: 0;
+}
+.mdl-board--mini .mdl-cell__label,
+.mdl-board--mini .mdl-tile__value,
+.mdl-board--mini .mdl-tile__dot {
+  display: none;
+}
+.mdl-board--mini .mdl-cell > .mdl-tile {
+  border-radius: 1px;
+  box-shadow: none;
+}
+.mdl-board--mini .mdl-tile__letter {
+  font-size: calc(var(--bcell) * 0.62);
+}
+
+/* =====================================================================
+   16. Cases
+   ===================================================================== */
+.mdl-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  background: var(--cell-bg);
+  color: var(--cell-ink);
+  /* Les lignes entre cases : chaque case déborde d'une demi-gouttière */
+  box-shadow: 0 0 0 calc(var(--b-gap) / 2) var(--board-gap);
+}
+.mdl-cell--mt {
+  background: var(--cell-mt);
+  color: var(--cell-mt-ink);
+}
+.mdl-cell--md {
+  background: var(--cell-md);
+  color: var(--cell-md-ink);
+}
+.mdl-cell--lt {
+  background: var(--cell-lt);
+  color: var(--cell-lt-ink);
+}
+.mdl-cell--ld {
+  background: var(--cell-ld);
+  color: var(--cell-ld-ink);
+}
+.mdl-cell--star {
+  background: var(--cell-md);
+  color: var(--cell-md-ink);
+}
+
+.mdl-cell__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-tile);
+  font-weight: var(--fw-bold);
+  font-size: max(11px, calc(var(--bcell) * 0.3));
+  letter-spacing: 0.04em;
+  line-height: 1;
+  pointer-events: none;
+}
+.mdl-star {
+  width: 55%;
+  height: 55%;
+  color: var(--cell-md-ink);
+}
+
+/* Mode saisie : survol d'une case vide éclairci */
+.mdl-cell.is-interactive {
+  cursor: pointer;
+}
+.mdl-cell.is-interactive::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0);
+  pointer-events: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.mdl-cell.is-interactive:hover::before {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Curseur de saisie : bordure intérieure + flèche */
+.mdl-cell.is-cursor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-shadow: inset 0 0 0 3px var(--c-primary);
+  pointer-events: none;
+}
+.mdl-cell__arrow {
+  position: absolute;
+  z-index: 3;
+  color: var(--c-primary);
+  font-family: var(--font-tile);
+  font-weight: var(--fw-bold);
+  font-size: calc(var(--bcell) * 0.45);
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 0 0 2px var(--c-surface), 0 0 4px var(--c-surface);
+}
+.mdl-cell__arrow--right {
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.mdl-cell__arrow--down {
+  bottom: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+/* Si la case porte déjà un libellé, la flèche reste lisible */
+.mdl-cell.is-cursor .mdl-cell__label {
+  opacity: 0.35;
+}
+
+/* Coup survolé / affiché : contour continu en bleu ardoise */
+.mdl-cell.is-highlight {
+  z-index: 1;
+  box-shadow: 0 0 0 var(--b-gap) var(--c-primary);
+}
+/* Lettre déjà posée traversée par le coup affiché */
+.mdl-cell.is-ghost-through > .mdl-tile {
+  box-shadow: inset 0 0 0 2px var(--tile-ghost-border), inset 0 -2px 0 var(--tile-edge);
+}
+
+/* Cases chaudes : zones révélées */
+.mdl-cell.is-zone {
+  z-index: 1;
+  outline: 3px dashed var(--c-ink-2);
+  outline-offset: -2px;
+}
+.mdl-cell.is-zone-found {
+  outline-color: var(--c-success);
+}
+.mdl-cell.is-zone-missed {
+  outline-color: var(--c-ink-2);
+}
+
+/* Pastille numérotée posée par la joueuse */
+.mdl-cell__marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62%;
+  height: 62%;
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: 50%;
+  background: var(--tile-hot-ring);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--c-surface);
+  font-family: var(--font-tile);
+  font-weight: var(--fw-bold);
+  font-size: max(12px, calc(var(--bcell) * 0.38));
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Badge de score au-dessus d'une zone */
+.mdl-cell__zonelabel {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: -2px;
+  z-index: 5;
+  padding: 2px 6px;
+  border-radius: var(--r-pill);
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-family: var(--font-tile);
+  font-weight: var(--fw-bold);
+  font-size: max(12px, calc(var(--bcell) * 0.32));
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: var(--sh-1);
+  pointer-events: none;
+}
+.mdl-cell.is-zone-found .mdl-cell__zonelabel {
+  background: var(--c-success);
+  color: #fff;
+}
+
+/* =====================================================================
+   17. Chevalet
+   ===================================================================== */
+.mdl-rackwrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.mdl-rack {
+  --rack-gap: clamp(4px, 1.2cqi, 8px);
+  display: flex;
+  align-items: center;
+  gap: var(--rack-gap);
+  min-width: 0;
+  padding: var(--sp-2);
+  background: #e4d6bc;
+  border-radius: var(--r-md);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.08);
+  transition: filter var(--dur) var(--ease);
+}
+html[data-contrast="high"] .mdl-rack {
+  background: var(--c-paper-2);
+  box-shadow: inset 0 0 0 2px var(--c-line-strong);
+}
+/* Chaque emplacement se partage la largeur, sans dépasser --rack-tile */
+.mdl-rack__slot {
+  flex: 0 1 var(--rack-tile);
+  min-width: 0;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+.mdl-rack__slot:not(.mdl-rack__slot--extra) + .mdl-rack__slot--extra {
+  margin-left: var(--sp-3);
+}
+.mdl-rack__slot--extra .mdl-tile {
+  box-shadow: inset 0 0 0 3px var(--c-accent), var(--sh-tile);
+}
+
+.mdl-rack__tile {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  cursor: grab;
+}
+.mdl-rack__tile[tabindex="-1"] {
+  cursor: default;
+}
+.mdl-rack__tile:active {
+  cursor: grabbing;
+}
+.mdl-rack__tile:not([tabindex="-1"]):hover .mdl-tile:not(.mdl-tile--selected) {
+  transform: translateY(-2px);
+}
+.mdl-rack .mdl-tile--rack {
+  --t: 100cqi;
+  width: 100cqi;
+  height: 100cqi;
+}
+.mdl-rack__empty {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px dashed var(--c-line-strong);
+  border-radius: var(--r-sm);
+  background: rgba(0, 0, 0, 0.05);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.08);
+}
+
+.mdl-rack__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.mdl-rack__buttons .mdl-btn {
+  flex: 1 1 auto;
+  padding-inline: var(--sp-4);
+}
+
+/* Tirage affiché sans interaction */
+.mdl-rackview {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  vertical-align: middle;
+}
+.mdl-rackview--sm {
+  gap: 3px;
+}
+
+/* =====================================================================
+   18. Coquille d'exercice
+   ===================================================================== */
+.mdl-ex {
+  min-width: 0;
+}
+
+/* A. Plateau à gauche, panneau à droite */
+.mdl-ex--board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--panel-w);
+  height: calc(100dvh - var(--header-h));
+  min-height: calc(var(--board-size) + 2 * var(--page-pad-y));
+}
+.mdl-ex__boardzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--page-pad-y) var(--page-pad-x);
+  overflow: hidden;
+}
+
+.mdl-ex__panel {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sp-3) var(--sp-4) 0;
+  background: var(--c-surface);
+  border-left: 1px solid var(--c-line);
+  overflow-wrap: break-word;
+}
+.mdl-ex__panel > * {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.mdl-ex__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-width: 0;
+  min-height: var(--control-h);
+}
+.mdl-ex__top > .mdl-btn--ghost {
+  flex-shrink: 0;
+  margin-left: calc(-1 * var(--sp-3));
+}
+.mdl-ex__progress {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 65%;
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  text-align: right;
+  line-height: var(--lh-tight);
+}
+.mdl-ex__progress .mdl-steps {
+  align-items: flex-end;
+}
+.mdl-ex__progress .mdl-steps__row {
+  justify-content: flex-end;
+}
+.mdl-ex__progress .mdl-btn {
+  min-height: var(--target-min);
+}
+
+.mdl-ex__eyebrow {
+  margin-top: var(--sp-3);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: var(--lh-tight);
+}
+.mdl-ex__prompt {
+  margin: var(--sp-2) 0 var(--sp-4);
+  color: var(--c-ink);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+}
+.mdl-ex__theme {
+  display: block;
+  margin-top: var(--sp-1);
+  color: var(--c-ink-2);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-regular);
+}
+.mdl-ex__prompt .mdl-dup__score {
+  margin: var(--sp-2) 0 0;
+  font-weight: var(--fw-regular);
+}
+.mdl-ex__topvalue {
+  margin: 0;
+  color: var(--c-ink-2);
+  font-size: var(--fs-md);
+}
+
+.mdl-ex__panelbody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  flex: 1 0 auto;
+  min-width: 0;
+  padding-bottom: var(--sp-4);
+}
+.mdl-ex__panelbody > * {
+  min-width: 0;
+}
+.mdl-ex__panelbody > p {
+  margin: 0;
+}
+
+.mdl-ex__feedback {
+  margin: var(--sp-2) 0;
+}
+
+/* Actions du panneau : collées en bas, primaire en pleine largeur */
+.mdl-ex__panel > .mdl-ex__actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sp-3);
+  margin: 0 calc(-1 * var(--sp-4));
+  padding: var(--sp-4);
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-line);
+  box-shadow: 0 -6px 12px -10px rgba(60, 40, 20, 0.25);
+}
+.mdl-ex__panel > .mdl-ex__actions > .mdl-btn--primary {
+  width: 100%;
+}
+.mdl-ex__panel > .mdl-ex__actions > p {
+  margin: 0;
+}
+.mdl-ex__secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.mdl-ex__secondary:empty {
+  display: none;
+}
+
+/* B. Colonne centrée */
+.mdl-ex--center {
+  min-height: calc(100dvh - var(--header-h));
+}
+.mdl-ex__center {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: calc(900px + 2 * var(--page-pad-x));
+  margin: 0 auto;
+  padding: var(--sp-4) var(--page-pad-x) var(--sp-8);
+}
+.mdl-ex__center > .mdl-ex__top {
+  margin-bottom: var(--sp-3);
+}
+.mdl-ex__center > .mdl-ex__eyebrow,
+.mdl-ex__center > .mdl-ex__prompt {
+  text-align: center;
+}
+.mdl-ex__center > .mdl-ex__prompt {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--sp-5);
+}
+.mdl-ex__subprogress {
+  margin: 0 auto var(--sp-4);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+.mdl-ex__stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  min-width: 0;
+}
+
+/* Rangée d'actions (exercices de mots) : secondaires à gauche, primaire à droite */
+.mdl-ex__actions--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-line);
+}
+.mdl-ex__actions--row > .mdl-feedback {
+  flex: 1 1 360px;
+}
+.mdl-ex__actions--row > .mdl-btn--primary {
+  margin-left: auto;
+}
+
+/* Curseur de confiance (facultatif) */
+.mdl-confidence {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.mdl-confidence__label {
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+.mdl-confidence__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+.mdl-ex__center .mdl-confidence {
+  align-self: center;
+  width: min(100%, 560px);
+}
+.mdl-confidence__btn {
+  min-height: var(--target-min);
+  padding: var(--sp-1) var(--sp-3);
+  border: 2px solid var(--c-line-strong);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.mdl-confidence__btn:hover {
+  border-color: var(--c-primary);
+}
+.mdl-confidence__btn.is-active {
+  background: var(--c-primary-soft);
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+  font-weight: var(--fw-bold);
+}
+.mdl-confidence__btn.is-active::before {
+  content: "✓ ";
+}
+
+/* Saisie en notation (repliée) */
+.mdl-notationbox {
+  border-top: 1px solid var(--c-line);
+  padding-top: var(--sp-2);
+}
+.mdl-notationbox > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target-min);
+  color: var(--c-primary);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--r-sm);
+}
+.mdl-notationbox > summary::-webkit-details-marker {
+  display: none;
+}
+.mdl-notationbox > summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.mdl-notationbox[open] > summary::before {
+  transform: rotate(90deg);
+}
+.mdl-notationbox > .mdl-field {
+  margin-top: var(--sp-2);
+}
+.mdl-notationbox .mdl-field__label {
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-2);
+}
+.mdl-notationbox .mdl-input {
+  text-transform: none;
+}
+
+/* Rappel des raccourcis */
+.mdl-shortcuts {
+  display: block;
+  margin: 0;
+  padding-top: var(--sp-3);
+  border-top: 1px dashed var(--c-line);
+  line-height: var(--lh-body);
+}
+
+/* =====================================================================
+   19. Bilan (ResultSummary)
+   ===================================================================== */
+.mdl-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+  padding: var(--sp-6);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-1);
+}
+.mdl-result__eyebrow {
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.mdl-result__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-6);
+}
+.mdl-result__big {
+  font-family: var(--font-tile);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-3xl);
+  line-height: 1;
+  color: var(--c-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  animation: mdl-fade var(--dur-slow) var(--ease);
+}
+.mdl-result__head > div:last-child {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.mdl-result__sub {
+  color: var(--c-ink-2);
+  font-size: var(--fs-lg);
+}
+.mdl-result__phrase {
+  margin: 0;
+  color: var(--c-ink);
+  font-size: var(--fs-lg);
+}
+.mdl-result__bar {
+  width: 100%;
+}
+.mdl-result__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mdl-result__facts > li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 36px;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-pill);
+  background: var(--c-paper-2);
+  color: var(--c-ink);
+}
+.mdl-result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-line);
+}
+.mdl-result > section {
+  margin-top: var(--sp-3);
+  min-width: 0;
+}
+.mdl-result > section > h2 {
+  font-size: var(--fs-xl);
+}
+.mdl-result > .mdl-hint,
+.mdl-result > p {
+  margin: 0;
+}
+
+/* =====================================================================
+   20. Corrigé
+   ===================================================================== */
+.mdl-correction {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.mdl-correction__rack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.mdl-correction__result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.mdl-correction__yours {
+  font-size: var(--fs-lg);
+  line-height: 1.35;
+}
+.mdl-correction__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.mdl-correction__tags:empty {
+  display: none;
+}
+.mdl-correction__h {
+  margin: var(--sp-3) 0 0;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-line);
+  font-size: var(--fs-lg);
+}
+.mdl-correction > .mdl-hint {
+  margin: 0;
+}
+.mdl-correction > .mdl-btn--ghost {
+  align-self: flex-start;
+  margin-left: calc(-1 * var(--sp-3));
+}
+/* Actions du corrigé : collées en bas du panneau */
+.mdl-correction__actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin: var(--sp-2) calc(-1 * var(--sp-4)) calc(-1 * var(--sp-4));
+  padding: var(--sp-4);
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-line);
+  box-shadow: 0 -6px 12px -10px rgba(60, 40, 20, 0.25);
+}
+.mdl-correction__actions > .mdl-btn--primary {
+  width: 100%;
+}
+
+/* Liste des coups : lignes de 52 px */
+.mdl-movelist {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mdl-movelist > li {
+  min-width: 0;
+}
+.mdl-movelist__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--sp-1) var(--sp-3);
+  border: 2px solid transparent;
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--c-ink);
+  font-size: var(--fs-md);
+  text-align: left;
+  line-height: var(--lh-tight);
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+/* Dans la liste classée : grille rang · notation · points · écart, étiquettes dessous */
+.mdl-movelist .mdl-movelist__row {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "rank notation score gap"
+    "rank tags tags tags";
+  column-gap: var(--sp-3);
+  row-gap: 2px;
+}
+.mdl-movelist__rank {
+  grid-area: rank;
+  color: var(--c-ink-2);
+  font-family: var(--font-tile);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.mdl-movelist .mdl-notation {
+  grid-area: notation;
+  min-width: 0;
+}
+.mdl-movelist__tags {
+  grid-area: tags;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+.mdl-movelist__tags:empty {
+  display: none;
+}
+.mdl-movelist__tags .mdl-badge {
+  min-height: 24px;
+  padding: 0 var(--sp-2);
+}
+.mdl-movelist__score {
+  grid-area: score;
+  font-family: var(--font-tile);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.mdl-movelist__gap {
+  grid-area: gap;
+  min-width: 2.6em;
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.mdl-movelist__row:hover,
+.mdl-movelist__row.is-active {
+  background: var(--c-primary-soft);
+}
+.mdl-movelist__row.is-pinned {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+}
+.mdl-movelist__row:focus-visible {
+  border-radius: var(--r-md);
+}
+
+/* Notation d'un coup (Lexend) */
+.mdl-notation {
+  font-family: var(--font-tile);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+.mdl-notation__coord {
+  color: var(--c-ink-2);
+  font-weight: 500;
+}
+/* Lettre d'un joker : minuscule, couleur joker */
+.mdl-joker-letter {
+  color: var(--tile-joker-ink);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+/* Pourquoi c'est le top */
+.mdl-why {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.mdl-why > li {
+  position: relative;
+  padding-left: 1.6em;
+  line-height: 1.4;
+}
+.mdl-why > li::before {
+  content: "◆";
+  position: absolute;
+  left: 0.2em;
+  top: 0.1em;
+  color: var(--c-accent);
+  font-size: 0.8em;
+}
+
+/* Fiche mot */
+.mdl-wordcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-line);
+}
+.mdl-wordcard > p {
+  margin: 0;
+}
+.mdl-wordcard > .mdl-btn--ghost {
+  align-self: flex-start;
+  margin-left: calc(-1 * var(--sp-3));
+}
+.mdl-wordcard__word {
+  margin: 0;
+  font-family: var(--font-tile);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-word);
+  overflow-wrap: anywhere;
+}
+
+/* Définition */
+.mdl-def {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+.mdl-def__line {
+  margin: 0;
+  line-height: 1.45;
+}
+.mdl-def__n {
+  font-weight: var(--fw-bold);
+  color: var(--c-ink-2);
+}
+.mdl-def__src,
+.mdl-def__none {
+  margin: var(--sp-1) 0 0;
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+
+/* Rallonges, anagrammes… */
+.mdl-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--sp-1) var(--sp-3);
+  align-items: baseline;
+}
+.mdl-facts > div {
+  display: contents;
+}
+.mdl-facts dt {
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+.mdl-facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Le mot de l'auteur (Dimanche) */
+.mdl-author {
+  margin: var(--sp-2) 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-left: 4px solid var(--c-accent);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  background: var(--c-paper-2);
+  color: var(--c-ink);
+  font-style: italic;
+  line-height: 1.5;
+}
+.mdl-author > p {
+  margin: 0;
+}
+.mdl-author__label {
+  margin-bottom: var(--sp-1);
+  color: var(--c-accent);
+  font-size: var(--fs-sm);
+  font-style: normal;
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* =====================================================================
+   21. Flamme de régularité, semaine, popover
+   ===================================================================== */
+.mdl-flame {
+  position: relative;
+}
+.mdl-flame__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: 48px;
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--c-ink);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.mdl-flame__btn:hover,
+.mdl-flame__btn[aria-expanded="true"] {
+  background: var(--c-paper-2);
+}
+.mdl-flame__icon {
+  flex-shrink: 0;
+}
+.mdl-flame__n {
+  font-family: var(--font-tile);
+  font-weight: var(--fw-bold);
+  font-size: min(var(--fs-lg), 26px);
+  line-height: 1;
+}
+.mdl-flame__unit {
+  color: var(--c-ink-2);
+  font-size: min(var(--fs-sm), 18px);
+}
+
+.mdl-flame-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: var(--sp-5) 0 var(--sp-3);
+  color: var(--c-ink-2);
+  font-size: var(--fs-md);
+}
+
+.mdl-popover {
+  position: absolute;
+  top: calc(100% + var(--sp-2));
+  right: 0;
+  z-index: 60;
+  width: max(360px, 18em);
+  padding: var(--sp-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-3);
+  color: var(--c-ink);
+  font-size: var(--fs-md);
+  white-space: normal;
+  animation: mdl-rise var(--dur) var(--ease);
+}
+.mdl-popover h3 {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-lg);
+}
+.mdl-popover p {
+  margin: 0 0 var(--sp-2);
+}
+.mdl-popover p.mdl-hint {
+  margin-top: var(--sp-2);
+}
+.mdl-popover__big {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+
+.mdl-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--sp-1);
+  margin: var(--sp-3) 0 var(--sp-1);
+}
+.mdl-week__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--sp-1) 0;
+  border-radius: var(--r-sm);
+}
+.mdl-week__day.is-today {
+  background: var(--c-paper-2);
+  box-shadow: inset 0 -3px 0 var(--c-primary);
+}
+.mdl-week__label {
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+.mdl-week__dot {
+  font-size: var(--fs-lg);
+  line-height: 1.2;
+  color: var(--c-ink-3);
+}
+.mdl-week__day.is-joue .mdl-week__dot {
+  color: var(--c-accent);
+}
+.mdl-week__day.is-gel .mdl-week__dot {
+  color: var(--tile-joker-ink);
+}
+.mdl-week__day.is-manque .mdl-week__dot {
+  color: var(--c-ink-2);
+}
+
+/* =====================================================================
+   22. Menu déroulant (« Plus ▾ »)
+   ===================================================================== */
+.mdl-menu {
+  position: relative;
+}
+.mdl-menu__btn {
+  white-space: nowrap;
+  font-size: min(var(--fs-md), 21px);
+}
+.mdl-menu__list {
+  position: absolute;
+  top: calc(100% + var(--sp-2));
+  right: 0;
+  z-index: 60;
+  min-width: 280px;
+  padding: var(--sp-2);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-3);
+  animation: mdl-rise var(--dur) var(--ease);
+}
+.mdl-menu__list > a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-sm);
+  color: var(--c-ink);
+  font-size: var(--fs-md);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mdl-menu__list > a:hover {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+.mdl-menu__list > hr {
+  margin: var(--sp-2) 0;
+}
+
+/* =====================================================================
+   23. Graphiques
+   ===================================================================== */
+.mdl-chart {
+  margin: 0;
+  min-width: 0;
+}
+.mdl-chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.mdl-chart__grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+}
+.mdl-chart__axis {
+  fill: var(--chart-axis);
+  font-family: var(--font-ui);
+  font-size: 15px;
+}
+.mdl-chart__line {
+  fill: none;
+  stroke: var(--chart-1);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.mdl-chart__smooth {
+  fill: none;
+  stroke: var(--chart-2);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  opacity: 0.85;
+}
+.mdl-chart__dot {
+  fill: var(--chart-1);
+  stroke: var(--c-surface);
+  stroke-width: 2;
+  transition: r var(--dur-fast) var(--ease);
+}
+.mdl-chart__tip rect {
+  fill: var(--c-ink);
+}
+.mdl-chart__tip text {
+  fill: var(--c-paper);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: var(--fw-bold);
+}
+
+.mdl-chartcard {
+  min-height: 320px;
+}
+.mdl-chartcard__big {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-3);
+  margin: 0;
+  font-family: var(--font-tile);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-3xl);
+  line-height: 1.05;
+  color: var(--c-ink);
+}
+.mdl-delta,
+.mdl-chartcard__big .mdl-hint {
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-regular);
+  color: var(--c-ink-2);
+}
+.mdl-delta.is-good {
+  color: var(--c-success);
+  font-weight: var(--fw-bold);
+}
+
+/* Barres horizontales */
+.mdl-hbars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin: var(--sp-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mdl-hbars__row {
+  display: grid;
+  grid-template-columns: minmax(6em, 11em) minmax(60px, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.mdl-hbars__label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.mdl-hbars__track {
+  display: block;
+  height: 16px;
+  border-radius: var(--r-pill);
+  background: var(--c-line);
+  overflow: hidden;
+}
+.mdl-hbars__fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--chart-1);
+  transition: width var(--dur-slow) var(--ease);
+}
+.mdl-hbars__value {
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* =====================================================================
+   24. Mini-jeux de mots
+   ===================================================================== */
+
+/* Mot ou tirage en pions de 56 px, centré */
+.mdl-bigword {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.mdl-bigword > .mdl-btn {
+  margin-left: var(--sp-3);
+}
+
+/* Validité éclair : deux grands boutons identiques */
+.mdl-validity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-5);
+}
+.mdl-validity > .mdl-timer {
+  width: min(100%, 480px);
+}
+.mdl-validity__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-6);
+}
+.mdl-validity__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  min-width: 280px;
+  min-height: 88px;
+  padding: var(--sp-2) var(--sp-5);
+  border: 2px solid var(--c-primary);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-primary);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  transition: background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease),
+    opacity var(--dur-fast) var(--ease);
+}
+.mdl-validity__btn > span[aria-hidden] {
+  font-size: 1.15em;
+}
+.mdl-validity__btn:not(:disabled):hover {
+  background: var(--c-primary-soft);
+}
+.mdl-validity__btn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.mdl-validity__btn.is-chosen {
+  opacity: 1;
+  background: var(--c-primary-soft);
+  outline: 3px solid var(--c-primary);
+  outline-offset: 3px;
+}
+.mdl-validity__feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  width: min(100%, 760px);
+}
+.mdl-validity__feedback > .mdl-feedback,
+.mdl-validity__feedback > .mdl-def {
+  align-self: stretch;
+}
+.mdl-validity__feedback > .mdl-btn--primary {
+  align-self: flex-end;
+}
+
+/* Raccords */
+.mdl-hooks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.mdl-hooks__word {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.mdl-hooks__slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 2px dashed var(--c-line-strong);
+  border-radius: var(--r-sm);
+  color: var(--c-ink-3);
+  font-family: var(--font-tile);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+}
+.mdl-hooks .mdl-tabs {
+  margin: 0;
+  justify-content: center;
+}
+.mdl-hooks > .mdl-hint {
+  text-align: center;
+}
+.mdl-hooks__selection {
+  margin: 0;
+  text-align: center;
+  color: var(--c-ink-2);
+}
+.mdl-hooks__formed {
+  margin: 0;
+  text-align: center;
+  font-size: var(--fs-lg);
+  color: var(--c-success);
+}
+.mdl-hooks__benjinput {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+.mdl-hooks__benjinput > .mdl-field {
+  width: 240px;
+}
+.mdl-hooks .mdl-chips {
+  justify-content: center;
+}
+
+/* Puces de mots (benjamins) */
+.mdl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target-min);
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  font-family: var(--font-tile);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.mdl-chip.is-good {
+  background: var(--c-success-soft);
+  border-color: var(--c-success);
+  color: var(--c-success);
+}
+.mdl-chip.is-bad {
+  background: var(--c-error-soft);
+  border-color: var(--c-error);
+  color: var(--c-error);
+}
+.mdl-chip.is-missed {
+  border: 2px dashed var(--c-primary);
+  color: var(--c-primary);
+}
+.mdl-chip .mdl-hint {
+  font-family: var(--font-ui);
+  letter-spacing: 0;
+}
+
+/* Anagramme simple (révision) */
+.mdl-anagram {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.mdl-anagram > .mdl-field,
+.mdl-hunt__input > .mdl-field {
+  min-width: 0;
+}
+.mdl-anagram > .mdl-field {
+  width: min(100%, 560px);
+  align-self: center;
+}
+.mdl-anagram > .mdl-hint,
+.mdl-anagram > .mdl-status {
+  justify-content: center;
+  text-align: center;
+}
+
+/* Chasse aux anagrammes (tirages, analyse) */
+.mdl-hunt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+.mdl-hunt__tools {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin-left: var(--sp-3);
+}
+.mdl-hunt__input {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-3);
+}
+.mdl-hunt__input > .mdl-field {
+  flex: 1 1 auto;
+}
+.mdl-hunt__input > .mdl-btn {
+  min-height: 64px;
+  flex-shrink: 0;
+}
+.mdl-hunt__msg {
+  min-height: var(--target-min);
+}
+.mdl-hunt__count {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  font-weight: var(--fw-bold);
+}
+.mdl-hunt__count > span {
+  white-space: nowrap;
+}
+.mdl-hunt__count > .mdl-progress {
+  flex: 1 1 auto;
+}
+.mdl-hunt__slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12em, 1fr));
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mdl-hunt__slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 52px;
+  min-width: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-ink-2);
+}
+.mdl-hunt__slot .mdl-mono {
+  font-weight: var(--fw-bold);
+  overflow-wrap: anywhere;
+}
+.mdl-hunt__slot.is-found {
+  background: var(--c-success-soft);
+  border-color: var(--c-success);
+  color: var(--c-ink);
+  animation: mdl-fade var(--dur-slow) var(--ease);
+}
+.mdl-hunt__slot.is-found .mdl-mono::before {
+  content: "✓ ";
+  color: var(--c-success);
+}
+.mdl-hunt__slot.is-revealed {
+  background: var(--c-paper-2);
+  border-style: dashed;
+  border-color: var(--c-line-strong);
+  font-style: italic;
+}
+.mdl-hunt__slot.is-revealed .mdl-mono {
+  color: var(--c-ink-2);
+}
+.mdl-hunt__empty {
+  color: var(--c-ink-3);
+  letter-spacing: 0.15em;
+  font-size: var(--fs-md);
+  overflow-wrap: anywhere;
+}
+.mdl-hunt__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.mdl-hunt__group {
+  display: grid;
+  grid-template-columns: 3.5em minmax(0, 1fr);
+  align-items: start;
+  gap: var(--sp-3);
+}
+.mdl-hunt__plus {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  color: var(--c-accent);
+  font-family: var(--font-tile);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+
+/* Complétion (paliers) : préfixe + blanc */
+.mdl-completion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.mdl-completion > .mdl-bigword {
+  gap: 0.08em;
+  font-family: var(--font-tile);
+  font-size: var(--fs-display);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-word);
+  line-height: 1.1;
+}
+.mdl-completion__blank {
+  display: inline-block;
+  min-width: 0.8em;
+  margin-left: 0.1em;
+  color: var(--c-primary);
+  text-align: center;
+}
+.mdl-completion > .mdl-hint {
+  text-align: center;
+}
