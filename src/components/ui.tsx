@@ -1,13 +1,14 @@
 /** Primitives d'interface (boutons, cartes, badges, retours, barres, champs…). */
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { InkBlob } from './Blob';
 
 type BtnVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 export function Button({
   variant = 'secondary',
   size = 'md',
-  kbd,
+  kbd: _kbd,
   icon,
   loading,
   className = '',
@@ -29,7 +30,6 @@ export function Button({
     >
       {loading ? <span className="mdl-spinner" aria-hidden /> : icon}
       {children}
-      {kbd && <Kbd>{kbd}</Kbd>}
     </button>
   );
 }
@@ -146,12 +146,7 @@ export function Switch({ checked, onChange, label, hint }: { checked: boolean; o
 export function EmptyState({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="mdl-empty">
-      <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden>
-        <rect x="16" y="16" width="64" height="64" rx="10" fill="none" stroke="var(--c-line-strong)" strokeWidth="3" />
-        <text x="48" y="60" textAnchor="middle" fontSize="36" fontFamily="var(--font-tile)" fill="var(--c-line-strong)">
-          M
-        </text>
-      </svg>
+      <InkBlob size={128} mood="curious" letter="?" />
       <h2>{title}</h2>
       {children && <p>{children}</p>}
       {action}

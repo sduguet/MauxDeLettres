@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router';
 import { useEffect, useMemo } from 'react';
 import { Badge, Button } from '../components/ui';
+import { InkBlob } from '../components/Blob';
 import { Board } from '../components/Board';
 import { StreakFlame } from '../components/AppHeader';
 import { longDate, parseKey, today, daysBetween } from '../lib/dates';
@@ -50,157 +51,168 @@ export function Home() {
   }, [odsWeekStart, day]);
   const odsActive = odsWeekStart && daysBetween(odsWeekStart, day) < 7 && daysBetween(odsWeekStart, day) >= 0;
 
-  const edition = hour >= 18 || hour < 5 ? 'Édition du soir' : hour < 12 ? 'Édition du matin' : 'Édition de l’après-midi';
-
   return (
-    <div className="mdl-page mdl-home">
-      <header className="mdl-une__mast">
-        <div className="mdl-une__dateline">
-          <span className="mdl-une__date">{longDate(day)}</span>
-          <span>{edition}</span>
-          <StreakFlame inline />
+    <div className="mdl-home">
+      <section className="mdl-hero" aria-labelledby="hero-title">
+        <div className="mdl-hero__inner">
+          <div className="mdl-hero__text">
+            <p className="mdl-hero__date">{longDate(day)}</p>
+            <h1 id="hero-title">{hour >= 18 || hour < 5 ? 'Bonsoir !' : 'Bonjour !'}</h1>
+            <p className="mdl-hero__theme">
+              Thème du jour <span className="mdl-pill mdl-pill--peach">{THEME_PHRASE[theme]}</span>
+            </p>
+            <StreakFlame inline />
+          </div>
+          <span className="mdl-hero__mascot">
+            <InkBlob size={190} letter="M" />
+          </span>
         </div>
-        <h1 className="mdl-une__headline">
-          {hour >= 18 || hour < 5 ? 'Bonsoir.' : 'Bonjour.'} Au programme{'\u00a0'}: <span className="mdl-une__theme">{THEME_PHRASE[theme]}</span>.
-        </h1>
-      </header>
+      </section>
 
-      <div className="mdl-une">
-        <section className="mdl-une__col mdl-une__col--lead" data-section="partie" aria-labelledby="une-puzzle">
-          <h2 id="une-puzzle" className="mdl-une__title">Puzzle du jour</h2>
-          <div className="mdl-une__lead">
+      <div className="mdl-page mdl-home__body">
+        <div className="mdl-home__cards">
+          <section className="mdl-homecard mdl-homecard--night" aria-labelledby="hc-puzzle">
+            <div className="mdl-homecard__head">
+              <h2 id="hc-puzzle">Puzzle du jour</h2>
+              <span className="mdl-pill mdl-pill--ghost-night">Niveau {LEVEL_LABELS[level]}</span>
+            </div>
             <div className="mdl-homecard__mini">
               {puzzle ? <Board board={puzzle.board} size="mini" label="Aperçu du puzzle du jour" /> : <div className="mdl-mini-placeholder">Préparation…</div>}
             </div>
-            <div className="mdl-une__leadtext">
-              <p className="mdl-une__deck">
-                {attempt
-                  ? 'Vous avez joué le puzzle d’aujourd’hui. Le corrigé reste disponible\u00a0: survolez les meilleurs coups sur le plateau.'
-                  : 'Une grille, un tirage, un coup à trouver. Visez le top\u00a0: votre score est noté en pourcentage du meilleur coup.'}
-              </p>
-              <p className="mdl-une__meta">
-                Niveau <strong>{LEVEL_LABELS[level]}</strong> ·{' '}
-                {attempt ? <Badge variant="success">Fait · {attempt.pct} % du top</Badge> : <span>à faire</span>}
-              </p>
-              <div className="mdl-une__actions">
-                {attempt ? (
-                  <Button variant="secondary" size="lg" onClick={() => navigate('/puzzle-du-jour')}>
-                    Revoir le corrigé
+            <p className="mdl-homecard__status">
+              {attempt ? <Badge variant="success">Fait · {attempt.pct} % du top</Badge> : 'Pas encore joué aujourd’hui.'}
+            </p>
+            <div className="mdl-homecard__foot">
+              {attempt ? (
+                <Button variant="secondary" size="lg" onClick={() => navigate('/puzzle-du-jour')}>
+                  Revoir le corrigé
+                </Button>
+              ) : (
+                <Button variant="primary" size="lg" onClick={() => navigate('/puzzle-du-jour')}>
+                  Jouer le puzzle
+                </Button>
+              )}
+            </div>
+          </section>
+
+          <section className="mdl-homecard" aria-labelledby="hc-seance">
+            <div className="mdl-homecard__head">
+              <h2 id="hc-seance">Ma séance</h2>
+            </div>
+            {todaysSeance?.finished ? (
+              <>
+                <p className="mdl-homecard__big">Séance terminée.</p>
+                <p>À demain !</p>
+                <div className="mdl-homecard__foot">
+                  <Button variant="secondary" size="lg" onClick={() => navigate('/seance')}>
+                    Faire une séance libre
                   </Button>
-                ) : (
-                  <Button variant="primary" size="lg" onClick={() => navigate('/puzzle-du-jour')}>
-                    Jouer le puzzle
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="mdl-homecard__stat">
+                  <span className="mdl-disc">{minutes}</span>
+                  <span>
+                    <strong>minutes</strong>
+                    <br />
+                    {preview.steps.length} étape{preview.steps.length > 1 ? 's' : ''} préparée{preview.steps.length > 1 ? 's' : ''} pour vous
+                    {todaysSeance && todaysSeance.done.length > 0 ? ` · ${todaysSeance.done.length} faite${todaysSeance.done.length > 1 ? 's' : ''}` : ''}
+                  </span>
+                </div>
+                <ol className="mdl-homecard__steps">
+                  {preview.steps.map((s, i) => (
+                    <li key={s.id}>
+                      <span className="mdl-homecard__n">{i + 1}</span>
+                      {s.label}
+                    </li>
+                  ))}
+                </ol>
+                <div className="mdl-homecard__foot">
+                  <Button variant="primary" size="lg" onClick={() => navigate('/seance')}>
+                    Voir ma séance
                   </Button>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
+                </div>
+              </>
+            )}
+          </section>
 
-        <section className="mdl-une__col" data-section="reperage" aria-labelledby="une-seance">
-          <h2 id="une-seance" className="mdl-une__title">Ma séance</h2>
-          {todaysSeance?.finished ? (
-            <>
-              <p className="mdl-une__big">Séance terminée.</p>
-              <p className="mdl-une__deck">À demain !</p>
-              <div className="mdl-une__actions">
-                <Button variant="secondary" onClick={() => navigate('/seance')}>
-                  Faire une séance libre
-                </Button>
-              </div>
-            </>
-          ) : (
-            <>
-              <p className="mdl-une__big">
-                <span className="mdl-une__num">{minutes}</span> minutes
-              </p>
-              <p className="mdl-une__deck">
-                {preview.steps.length} étape{preview.steps.length > 1 ? 's' : ''} préparée{preview.steps.length > 1 ? 's' : ''} pour vous
-                {todaysSeance && todaysSeance.done.length > 0 ? ` · ${todaysSeance.done.length} faite${todaysSeance.done.length > 1 ? 's' : ''}` : ''}
-              </p>
-              <ol className="mdl-une__steps">
-                {preview.steps.map((s) => (
-                  <li key={s.id}>{s.label}</li>
-                ))}
-              </ol>
-              <div className="mdl-une__actions">
-                <Button variant="primary" onClick={() => navigate('/seance')}>
-                  Voir ma séance
-                </Button>
-              </div>
-            </>
-          )}
-        </section>
-
-        <section className="mdl-une__col" data-section="mots" aria-labelledby="une-carnet">
-          <h2 id="une-carnet" className="mdl-une__title">Mon carnet</h2>
-          {total === 0 ? (
-            <>
-              <p className="mdl-une__deck">Votre carnet est vide pour l’instant. Les mots que vous manquerez viendront ici.</p>
-              <div className="mdl-une__actions">
-                <Button variant="secondary" onClick={() => navigate('/carnet')}>
-                  Ouvrir le carnet
-                </Button>
-              </div>
-            </>
-          ) : due > 0 ? (
-            <>
-              <p className="mdl-une__big">
-                <span className="mdl-une__num">{due}</span> mot{due > 1 ? 's' : ''} à revoir
-              </p>
-              <p className="mdl-une__deck">aujourd’hui</p>
-              <div className="mdl-une__actions">
-                <Button variant="primary" onClick={() => navigate('/carnet/revision')}>
-                  Réviser
-                </Button>
-              </div>
-            </>
-          ) : (
-            <>
-              <p className="mdl-une__big">Rien à revoir aujourd’hui.</p>
-              <p className="mdl-une__deck">
-                {total} mot{total > 1 ? 's' : ''} dans le carnet.
-              </p>
-              <div className="mdl-une__actions">
-                <Button variant="secondary" onClick={() => navigate('/carnet')}>
-                  Parcourir le carnet
-                </Button>
-              </div>
-            </>
-          )}
-        </section>
-      </div>
-
-      {(isSunday || odsActive) && (
-        <div className="mdl-une__briefs">
-          {isSunday && (
-            <div className="mdl-une__brief">
-              <p>
-                <strong>{THEMES.dimanche.label}</strong> : cinq coups enchaînés vous attendent.
-              </p>
-              <Button variant="secondary" onClick={() => navigate('/exercices/dimanche')}>
-                Ouvrir
-              </Button>
+          <section className="mdl-homecard" aria-labelledby="hc-carnet">
+            <div className="mdl-homecard__head">
+              <h2 id="hc-carnet">Mon carnet</h2>
             </div>
-          )}
-          {odsActive && (
-            <div className="mdl-une__brief">
-              <p>
-                <strong>Semaine ODS</strong> : révisez les mots entrés dans l’ODS 9.
-              </p>
-              <Button variant="secondary" onClick={() => navigate('/exercices/semaine-ods')}>
-                Y aller
-              </Button>
-            </div>
-          )}
+            {total === 0 ? (
+              <>
+                <p>Votre carnet est vide pour l’instant. Les mots que vous manquerez viendront ici.</p>
+                <div className="mdl-homecard__foot">
+                  <Button variant="secondary" size="lg" onClick={() => navigate('/carnet')}>
+                    Ouvrir le carnet
+                  </Button>
+                </div>
+              </>
+            ) : due > 0 ? (
+              <>
+                <div className="mdl-homecard__stat">
+                  <span className="mdl-disc mdl-disc--peach">{due}</span>
+                  <span>
+                    <strong>mot{due > 1 ? 's' : ''} à revoir</strong>
+                    <br />
+                    aujourd’hui
+                  </span>
+                </div>
+                <div className="mdl-homecard__foot">
+                  <Button variant="primary" size="lg" onClick={() => navigate('/carnet/revision')}>
+                    Réviser
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="mdl-homecard__stat">
+                  <span className="mdl-disc">{total}</span>
+                  <span>
+                    <strong>mot{total > 1 ? 's' : ''} dans le carnet</strong>
+                    <br />
+                    Rien à revoir aujourd’hui.
+                  </span>
+                </div>
+                <div className="mdl-homecard__foot">
+                  <Button variant="secondary" size="lg" onClick={() => navigate('/carnet')}>
+                    Parcourir le carnet
+                  </Button>
+                </div>
+              </>
+            )}
+          </section>
         </div>
-      )}
 
-      <nav className="mdl-une__more" aria-label="Autres rubriques">
-        <Link to="/exercices">Tous les exercices</Link>
-        <Link to="/progression">Ma progression</Link>
-        <Link to="/reglages">Réglages</Link>
-      </nav>
+        {isSunday && (
+          <div className="mdl-home__banner">
+            <p>
+              <strong>{THEMES.dimanche.label}</strong> : cinq coups enchaînés vous attendent.
+            </p>
+            <Button variant="secondary" onClick={() => navigate('/exercices/dimanche')}>
+              Ouvrir
+            </Button>
+          </div>
+        )}
+        {odsActive && (
+          <div className="mdl-home__banner">
+            <p>
+              <strong>Semaine ODS</strong> : révisez les mots entrés dans l’ODS 9.
+            </p>
+            <Button variant="secondary" onClick={() => navigate('/exercices/semaine-ods')}>
+              Y aller
+            </Button>
+          </div>
+        )}
+
+        <nav className="mdl-home__more" aria-label="Aller plus loin">
+          <Link to="/exercices" className="mdl-chip">Tous les exercices</Link>
+          <Link to="/progression" className="mdl-chip">Ma progression</Link>
+          <Link to="/reglages" className="mdl-chip">Réglages</Link>
+        </nav>
+      </div>
     </div>
   );
 }

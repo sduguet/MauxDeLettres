@@ -1,12 +1,12 @@
 /* ===== tokens.css ===== */
 :root {
-  /* « Le Quotidien » : papier blanc, encre noire, filets, et des rubriques en couleur.
-     Titres en Source Serif 4 (coupe display), interface en Libre Franklin (la grotesque des journaux). */
+  /* « Encre » : bleu nuit, blanc, pêche. Contours épais, formes rondes, gouttes d'encre.
+     Plateau : feutre vert dans un cadre en bois, pions en bois clair. */
 
   /* ---------- Typographie ---------- */
-  --font-ui: "Libre Franklin Variable", "Libre Franklin", "Segoe UI", system-ui, sans-serif;
-  --font-head: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
-  --font-tile: "Libre Franklin Variable", "Libre Franklin", "Segoe UI", system-ui, sans-serif;
+  --font-ui: "Nunito Variable", "Nunito", "Segoe UI", system-ui, sans-serif;
+  --font-head: "Fredoka Variable", "Fredoka", "Nunito Variable", system-ui, sans-serif;
+  --font-tile: "Nunito Variable", "Nunito", "Segoe UI", system-ui, sans-serif;
   --font-logo: var(--font-head);
 
   /* La taille de base est portée par html (cf. data-text-size). 1rem = 16 / 18 / 20 px */
@@ -15,84 +15,85 @@
   --fs-md: 1rem;
   --fs-lg: 1.1875rem;
   --fs-xl: 1.5rem;
-  --fs-2xl: 2.25rem;
-  --fs-3xl: 3rem;
+  --fs-2xl: 2.125rem;
+  --fs-3xl: 2.75rem;
   --fs-display: 3.25rem;
 
   --lh-tight: 1.15;
-  --lh-body: 1.55;
-  --fw-regular: 400;
-  --fw-medium: 500;
-  --fw-bold: 700;
-  --fw-black: 800;
+  --lh-body: 1.5;
+  --fw-regular: 500;
+  --fw-bold: 800;
   --tracking-word: 0.04em;
 
   /* ---------- Couleurs : base ---------- */
-  --c-paper: #FFFFFF;        /* la page */
-  --c-paper-2: #F2F1EC;      /* encadrés, zones secondaires (gris journal, pas crème) */
+  --c-night: #1C1A33;        /* bleu nuit : l'encre */
+  --c-night-2: #2B2950;      /* bleu nuit éclairci (survol sur fond nuit) */
+  --c-paper: #FFFFFF;
+  --c-paper-2: #F3F1F8;      /* zones secondaires, légèrement lavande */
   --c-surface: #FFFFFF;
-  --c-ink: #111111;          /* encre */
-  --c-ink-2: #3D3D3D;
-  --c-ink-3: #5E5E5E;
-  --c-line: #D6D4CC;         /* filet fin */
-  --c-line-strong: #8A877E;  /* bordures de champs (≥ 3:1) */
-  --c-rule: #111111;         /* filet épais */
+  --c-ink: #1C1A33;
+  --c-ink-2: #45425F;
+  --c-ink-3: #5F5C78;
+  --c-line: #D9D6E6;
+  --c-line-strong: #1C1A33;  /* les contours sont à l'encre */
+  --c-on-night: #FFFFFF;
+  --c-on-night-2: #C9C6E0;
 
-  --c-primary: #1638C9;      /* bleu cobalt : actions */
-  --c-primary-hover: #102C9F;
-  --c-primary-active: #0B2179;
-  --c-primary-soft: #E6EBFC;
+  --c-peach: #F9B07A;        /* pêche : action principale */
+  --c-peach-hover: #F59A57;
+  --c-peach-soft: #FDE6D3;
+  --c-peach-ink: #A24F12;    /* pêche lisible en texte sur blanc */
+
+  --c-primary: #1C1A33;      /* actions secondaires pleines, sélection */
+  --c-primary-hover: #2B2950;
+  --c-primary-active: #0F0E1F;
+  --c-primary-soft: #E9E7F4;
   --c-on-primary: #FFFFFF;
 
-  --c-accent: #E23B1F;       /* vermillon : la flamme, les alertes de la Une */
-  --c-accent-soft: #FDE4DE;
-  --c-highlight: #FFD84D;    /* surligneur */
+  --c-accent: #F07A3A;       /* flamme, « x » du logo */
+  --c-accent-soft: #FDE6D3;
 
-  /* Rubriques */
-  --c-sec-partie: #1638C9;
-  --c-sec-reperage: #C2410C;
-  --c-sec-mots: #0B7A4E;
-  --c-sec-suivi: #6B2FB3;
-
-  --c-success: #0B7A4E;
-  --c-success-soft: #DDF3E8;
-  --c-error: #C21F1F;
-  --c-error-soft: #FCE3E1;
+  --c-success: #1E7F55;
+  --c-success-soft: #DDF3E7;
+  --c-error: #C8372D;
+  --c-error-soft: #FCE4E1;
   --c-warning: #8A5300;
-  --c-warning-soft: #FFF1C7;
+  --c-warning-soft: #FFF0CC;
 
-  --c-focus: #1638C9;
-  --c-overlay: rgba(17, 17, 17, 0.5);
+  --c-focus: #F59A57;
+  --c-overlay: rgba(28, 26, 51, 0.55);
 
-  /* ---------- Plateau ---------- */
-  --board-frame: #111111;
-  --board-gap: #C9C6BC;
-  --cell-bg: #F4F3EE;
-  --cell-ink: #6A675F;
-  --cell-mt: #D8342A;
-  --cell-mt-ink: #FFFFFF;
-  --cell-md: #F7B9AA;
-  --cell-md-ink: #5E1710;
-  --cell-lt: #1E56C8;
-  --cell-lt-ink: #FFFFFF;
-  --cell-ld: #ADD4F2;
-  --cell-ld-ink: #0E3866;
-  --coord-ink: #FFFFFF;
+  /* ---------- Plateau : feutre vert, cadre bois ---------- */
+  --board-frame: #7A3E1D;    /* bois */
+  --board-frame-2: #9B5428;
+  --board-gap: #0E3F32;      /* lignes du feutre */
+  --cell-bg: #1D6650;        /* case simple : feutre */
+  --cell-ink: #BFE3D5;
+  /* Cases primées en tons pâles : les pions posés ressortent nettement */
+  --cell-mt: #F2AEA6;        /* mot compte triple : rouge pâle */
+  --cell-mt-ink: #7A1A12;
+  --cell-md: #efdeb1;        /* mot compte double : jaune pâle */
+  --cell-md-ink: #5A4100;
+  --cell-lt: #A9C4F0;        /* lettre compte triple : bleu pâle */
+  --cell-lt-ink: #0E3570;
+  --cell-ld: #CFE7F8;        /* lettre compte double : bleu très pâle */
+  --cell-ld-ink: #0D3557;
+  --coord-ink: #FBE7CF;
 
-  /* ---------- Pions ---------- */
-  --tile-bg: #FBEFC8;
-  --tile-bg-2: #F3DF9F;
-  --tile-edge: #B99343;
-  --tile-ink: #111111;
-  --tile-value-ink: #4A3F25;
-  --tile-new-bg: #FFF8DC;
-  --tile-new-border: var(--c-primary);
-  --tile-joker-ink: #1E56C8;
-  --tile-last-ring: var(--c-accent);
-  --tile-ghost-bg: #DCE4FB;
-  --tile-ghost-ink: #0B2179;
-  --tile-ghost-border: var(--c-primary);
-  --tile-hot-ring: #8A5300;
+  /* ---------- Pions : bois clair ---------- */
+  --tile-bg: #F1D3A2;
+  --tile-bg-2: #E2B97E;
+  --tile-edge: #A8773F;
+  --tile-ink: #24180C;
+  --tile-value-ink: #4E3A20;
+  --tile-new-bg: #FFF1D6;
+  --tile-new-border: var(--c-peach-hover);
+  --tile-joker-ink: #2A6FD6;
+  --tile-last-ring: #F4BE2E;
+  --tile-ghost-bg: #FDE6D3;
+  --tile-ghost-ink: #1C1A33;
+  --tile-ghost-border: var(--c-peach-hover);
+  --tile-hot-ring: #F4BE2E;
 
   /* ---------- Espacements ---------- */
   --sp-1: 4px;
@@ -104,41 +105,42 @@
   --sp-7: 48px;
   --sp-8: 64px;
 
-  /* ---------- Rayons : le journal est à angles nets ---------- */
-  --r-sm: 3px;
-  --r-md: 4px;
-  --r-lg: 4px;
+  /* ---------- Rayons : tout est rond ---------- */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 24px;
   --r-pill: 999px;
+  --stroke: 2px;             /* épaisseur des contours d'encre */
 
-  /* ---------- Ombres : quasi absentes, la structure vient des filets ---------- */
+  /* ---------- Ombres ---------- */
   --sh-1: none;
-  --sh-2: 0 2px 8px rgba(17, 17, 17, 0.08);
-  --sh-3: 0 12px 32px rgba(17, 17, 17, 0.16), 0 2px 6px rgba(17, 17, 17, 0.08);
-  --sh-tile: 0 2px 0 var(--tile-edge), 0 3px 4px rgba(17, 17, 17, 0.16);
-  --sh-tile-lift: 0 6px 0 var(--tile-edge), 0 10px 16px rgba(17, 17, 17, 0.2);
+  --sh-2: 0 4px 14px rgba(28, 26, 51, 0.10);
+  --sh-3: 0 16px 40px rgba(28, 26, 51, 0.22), 0 2px 6px rgba(28, 26, 51, 0.10);
+  --sh-tile: 0 2px 0 var(--tile-edge), 0 4px 5px rgba(0, 0, 0, 0.28);
+  --sh-tile-lift: 0 6px 0 var(--tile-edge), 0 12px 18px rgba(0, 0, 0, 0.3);
 
   /* ---------- Focus ---------- */
-  --focus-ring: 0 0 0 2px var(--c-paper), 0 0 0 4px var(--c-focus);
+  --focus-ring: 0 0 0 2px var(--c-paper), 0 0 0 5px var(--c-focus);
 
   /* ---------- Mouvement ---------- */
-  --dur-fast: 120ms;
-  --dur: 200ms;
-  --dur-slow: 320ms;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur: 220ms;
+  --dur-slow: 360ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* ---------- Gabarit ---------- */
-  --header-h: 68px;
+  --header-h: 72px;
   --content-max: 1360px;
   --page-pad-x: clamp(24px, 3vw, 48px);
-  --page-pad-y: 16px;
+  --page-pad-y: 20px;
   --panel-w: clamp(360px, 28vw, 440px);
   --target-min: 44px;
-  --control-h: 44px;
-  --control-h-lg: 52px;
+  --control-h: 46px;
+  --control-h-lg: 54px;
 
   --board-size: clamp(
     520px,
-    min(calc(100dvh - var(--header-h) - 2 * var(--page-pad-y)),
+    min(calc(100dvh - var(--header-h) - 2 * var(--page-pad-y) - 16px),
         calc(100vw - var(--panel-w) - 2 * var(--page-pad-x) - var(--sp-6))),
     880px
   );
@@ -146,11 +148,11 @@
   --rack-tile: clamp(44px, calc((var(--panel-w) - 2 * var(--sp-4) - 6 * var(--sp-2)) / 7), 58px);
 
   /* ---------- Graphiques ---------- */
-  --chart-1: #1638C9;
-  --chart-2: #E23B1F;
-  --chart-3: #0B7A4E;
-  --chart-grid: #E4E2DA;
-  --chart-axis: #5E5E5E;
+  --chart-1: #1C1A33;
+  --chart-2: #F59A57;
+  --chart-3: #1E7F55;
+  --chart-grid: #E6E3F0;
+  --chart-axis: #5F5C78;
 
   color-scheme: light;
 }
@@ -165,45 +167,40 @@ html[data-text-size="tres-grand"] { --panel-w: clamp(400px, 32vw, 500px); }
 
 /* ===== Contraste élevé : <html data-contrast="high"> ===== */
 html[data-contrast="high"] {
-  --c-paper: #FFFFFF;
+  --c-night: #000000;
   --c-paper-2: #EFEFEF;
-  --c-surface: #FFFFFF;
   --c-ink: #000000;
-  --c-ink-2: #111111;
-  --c-ink-3: #2B2B2B;
-  --c-line: #555555;
+  --c-ink-2: #14132A;
+  --c-ink-3: #2E2C47;
+  --c-line: #4A4766;
   --c-line-strong: #000000;
-  --c-rule: #000000;
-  --c-primary: #0B2179;
-  --c-primary-hover: #071757;
-  --c-primary-soft: #D6DEFA;
-  --c-accent: #A8200C;
-  --c-success: #05583A;
-  --c-error: #8E1212;
+  --c-on-night-2: #FFFFFF;
+  --c-primary: #000000;
+  --c-peach: #F59A57;
+  --c-peach-ink: #7A3A08;
+  --c-accent: #B84A10;
+  --c-success: #0B5A39;
+  --c-error: #921F17;
   --c-warning: #5C3700;
-  --c-focus: #0B2179;
-  --c-sec-partie: #0B2179;
-  --c-sec-reperage: #8A2E06;
-  --c-sec-mots: #05583A;
-  --c-sec-suivi: #4A1F80;
+  --c-focus: #D35F10;
+  --stroke: 3px;
 
-  --board-frame: #000000;
-  --board-gap: #2B2B2B;
-  --cell-bg: #FFFFFF;
-  --cell-ink: #2B2B2B;
-  --cell-mt: #A3201A;
-  --cell-md: #F2A390;  --cell-md-ink: #000000;
-  --cell-lt: #0F3E9E;
-  --cell-ld: #8CC2EC;  --cell-ld-ink: #000000;
+  --board-gap: #04261D;
+  --cell-bg: #135243;
+  --cell-ink: #FFFFFF;
+  --cell-mt: #B8241B;
+  --cell-md: #efdeb1;  --cell-md-ink: #000000;
+  --cell-lt: #134FAE;
+  --cell-ld: #9CD2F7;  --cell-ld-ink: #000000;
 
-  --tile-bg: #FFEDB8;
-  --tile-bg-2: #FFEDB8;
+  --tile-bg: #FFE2B0;
+  --tile-bg-2: #FFE2B0;
   --tile-edge: #000000;
   --tile-ink: #000000;
   --tile-value-ink: #000000;
-  --tile-joker-ink: #0F3E9E;
+  --tile-joker-ink: #134FAE;
 
-  --sh-1: none; --sh-2: none; --sh-3: 0 0 0 2px #000;
+  --sh-1: none; --sh-2: none; --sh-3: 0 0 0 3px #000;
   --focus-ring: 0 0 0 3px #FFFFFF, 0 0 0 6px var(--c-focus);
 }
 html[data-contrast="high"] .mdl-tile { border: 2px solid #000; }

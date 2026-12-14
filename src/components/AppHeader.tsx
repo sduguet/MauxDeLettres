@@ -7,10 +7,9 @@ import { today } from '../lib/dates';
 import { IconBook, IconChevronDown, IconCollapse, IconExpand, IconGrid, IconPlay, IconSnow } from './Icons';
 
 const FlameIcon = ({ size = 28 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden className="mdl-flame__icon">
-    <path d="M12 2c1 3.5 5 5.5 5 11a5 5 0 0 1-10 0c0-2.3 1-3.8 2.2-5 .2 1.6.9 2.7 2 3.2C10.7 8 11.3 5 12 2z" fill="var(--c-accent)" />
-    <path d="M12 12.5c.6 1.6 2.3 2.3 2.3 4.3a2.3 2.3 0 0 1-4.6 0c0-1.1.5-1.9 1.1-2.5.1.7.4 1.1.9 1.3-.1-1.2 0-2.1.3-3.1z" fill="var(--c-highlight)" />
-  </svg>
+  <span className="mdl-flame__icon" role="img" aria-hidden style={{ fontSize: Math.round(size * 0.8) }}>
+    🔥
+  </span>
 );
 
 export function StreakFlame({ inline }: { inline?: boolean }) {

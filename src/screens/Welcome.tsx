@@ -1,6 +1,7 @@
 import { loadDictionary, useDictionary } from '../lib/dictionary';
 import { useSettings, type TextSize } from '../store/settings';
 import { Button, Feedback, ProgressBar, Segmented } from '../components/ui';
+import { InkBlob } from '../components/Blob';
 
 export function Welcome() {
   const { status, progress, error } = useDictionary();
@@ -32,6 +33,7 @@ export function Welcome() {
   return (
     <div className="mdl-welcome">
       <div className="mdl-welcome__card">
+        <InkBlob size={150} className="mdl-welcome__blob" />
         <div className="mdl-logo mdl-logo--big">
           Mau<span className="mdl-logo__x">x</span> de lettres
         </div>

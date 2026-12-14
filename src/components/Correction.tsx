@@ -123,6 +123,7 @@ export function Correction({
         </div>
       </div>
 
+      <section className="mdl-correction__best" aria-label="Les meilleurs coups">
       <h3 className="mdl-correction__h">Les meilleurs coups</h3>
       <ol className="mdl-movelist" onMouseLeave={() => setHover(null)}>
         {list.map((m, i) => {
@@ -167,6 +168,7 @@ export function Correction({
         </Button>
       )}
       <p className="mdl-hint">Survolez ou cliquez un coup pour le voir sur le plateau.</p>
+      </section>
 
       {info && (
         <>

@@ -1,8 +1,8 @@
 /** Tous les exercices, regroupés. */
 import { Link } from 'react-router';
-import { IconArrowRight } from '../components/Icons';
+import type { ReactNode } from 'react';
+import { IconArrowRight, IconGrid, IconLetters, IconStar, IconTarget } from '../components/Icons';
 import { useShallow } from 'zustand/react/shallow';
-import { Badge } from '../components/ui';
 import { useProgress, type ExerciseKind } from '../store/progress';
 import { useContent, allPuzzles } from '../store/content';
 import { themeForDay } from '../engine/puzzles';
@@ -17,10 +17,10 @@ interface Ex {
   themes?: string[];
 }
 
-const GROUPS: { title: string; section: string; intro: string; items: Ex[] }[] = [
+const GROUPS: { id: string; title: string; intro: string; items: Ex[] }[] = [
   {
+    id: 'partie',
     title: 'Partie',
-    section: 'partie',
     intro: 'Jouer des coups sur une vraie grille.',
     items: [
       { to: '/exercices/duplicate', title: 'Duplicate express', text: 'Une partie courte, coup après coup, avec le bilan de vos points perdus.', time: '10 à 20 min', kind: 'duplicate' },
@@ -29,8 +29,8 @@ const GROUPS: { title: string; section: string; intro: string; items: Ex[] }[] =
     ],
   },
   {
+    id: 'reperage',
     title: 'Repérage',
-    section: 'reperage',
     intro: 'Lire le plateau et trouver les bonnes cases.',
     items: [
       { to: '/exercices/cases-chaudes', title: 'Chasse aux cases chaudes', text: 'Repérez les trois emplacements qui rapportent le plus.', time: '3 min', kind: 'casesChaudes', themes: ['casesCheres'] },
@@ -38,8 +38,8 @@ const GROUPS: { title: string; section: string; intro: string; items: Ex[] }[] =
     ],
   },
   {
+    id: 'mots',
     title: 'Mots',
-    section: 'mots',
     intro: 'Le vocabulaire, les anagrammes et les pièges.',
     items: [
       { to: '/exercices/tirages', title: 'Tirages fréquents', text: 'Trouvez toutes les anagrammes des tirages les plus probables, à votre rythme.', time: '3 à 5 min', kind: 'tirages', themes: ['scrabbles'] },
@@ -70,32 +70,51 @@ export default function Exercises() {
 
   return (
     <div className="mdl-page">
-      <div className="mdl-page__head mdl-page__head--rule">
+      <div className="mdl-page__head">
         <h1>Tous les exercices</h1>
-        <p className="mdl-lead">Rangés par rubrique. Le thème du jour est signalé.</p>
+        <p className="mdl-lead">Choisissez une famille, puis un exercice.</p>
       </div>
+      <nav className="mdl-famchips" aria-label="Familles d’exercices">
+        {GROUPS.map((g) => (
+          <a key={g.id} href={`#rub-${g.id}`} className="mdl-famchip">
+            <span className="mdl-famchip__disc">{GROUP_ICON[g.id]}</span>
+            {g.title}
+          </a>
+        ))}
+        {custom.length > 0 && (
+          <a href="#rub-perso" className="mdl-famchip">
+            <span className="mdl-famchip__disc">
+              <IconStar size={28} />
+            </span>
+            Pour vous
+          </a>
+        )}
+      </nav>
       {GROUPS.map((g) => (
-        <section key={g.title} className="mdl-rubrique" data-section={g.section} aria-labelledby={`rub-${g.section}`}>
-          <header className="mdl-rubrique__head">
-            <h2 id={`rub-${g.section}`}>{g.title}</h2>
+        <section key={g.id} id={`rub-${g.id}`} className="mdl-section mdl-exsection" aria-labelledby={`rub-${g.id}-t`}>
+          <div className="mdl-exsection__head">
+            <h2 id={`rub-${g.id}-t`}>{g.title}</h2>
+            <span className="mdl-pill">{g.items.length} exercices</span>
             <p>{g.intro}</p>
-          </header>
-          <ul className="mdl-rubrique__list">
+          </div>
+          <ul className="mdl-excards">
             {g.items.map((ex) => {
               const result = lastResult(ex.kind);
+              const isTheme = ex.themes?.includes(theme);
               return (
                 <li key={ex.to}>
-                  <Link to={ex.to} className="mdl-article">
-                    <span className="mdl-article__title">
-                      {ex.title}
-                      {ex.themes?.includes(theme) && <Badge variant="info">Thème du jour</Badge>}
+                  <Link to={ex.to} className={`mdl-excard ${isTheme ? 'is-theme' : ''}`}>
+                    <span className="mdl-excard__top">
+                      <span className="mdl-excard__disc">{GROUP_ICON[g.id]}</span>
+                      {isTheme && <span className="mdl-pill mdl-pill--peach">Thème du jour</span>}
                     </span>
-                    <span className="mdl-article__text">{ex.text}</span>
-                    <span className="mdl-article__meta">
+                    <span className="mdl-excard__title">{ex.title}</span>
+                    <span className="mdl-excard__text">{ex.text}</span>
+                    <span className="mdl-excard__meta">
                       {ex.time}
                       {result && ` · ${result}`}
                     </span>
-                    <span className="mdl-article__go">
+                    <span className="mdl-excard__go">
                       Ouvrir <IconArrowRight size={18} />
                     </span>
                   </Link>
@@ -106,18 +125,23 @@ export default function Exercises() {
         </section>
       ))}
       {custom.length > 0 && (
-        <section className="mdl-rubrique" data-section="suivi" aria-labelledby="rub-perso">
-          <header className="mdl-rubrique__head">
-            <h2 id="rub-perso">Préparés pour vous</h2>
+        <section id="rub-perso" className="mdl-section mdl-exsection" aria-labelledby="rub-perso-t">
+          <div className="mdl-exsection__head">
+            <h2 id="rub-perso-t">Préparés pour vous</h2>
             <p>Les puzzles ajoutés dans l’Atelier.</p>
-          </header>
-          <ul className="mdl-rubrique__list">
+          </div>
+          <ul className="mdl-excards">
             {custom.map((p) => (
               <li key={p.id}>
-                <Link to={`/exercices/perso/${p.id}`} className="mdl-article">
-                  <span className="mdl-article__title">{p.title}</span>
-                  <span className="mdl-article__meta">Puzzle ajouté dans l’Atelier.</span>
-                  <span className="mdl-article__go">
+                <Link to={`/exercices/perso/${p.id}`} className="mdl-excard">
+                  <span className="mdl-excard__top">
+                    <span className="mdl-excard__disc">
+                      <IconStar size={22} />
+                    </span>
+                  </span>
+                  <span className="mdl-excard__title">{p.title}</span>
+                  <span className="mdl-excard__meta">Puzzle ajouté dans l’Atelier.</span>
+                  <span className="mdl-excard__go">
                     Jouer <IconArrowRight size={18} />
                   </span>
                 </Link>
@@ -129,5 +153,11 @@ export default function Exercises() {
     </div>
   );
 }
+
+const GROUP_ICON: Record<string, ReactNode> = {
+  partie: <IconGrid size={26} />,
+  reperage: <IconTarget size={26} />,
+  mots: <IconLetters size={26} />,
+};
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

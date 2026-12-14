@@ -73,106 +73,6 @@ a.mdl-logo:hover {
 }
 
 /* =====================================================================
-   Accueil
-   ===================================================================== */
-.mdl-home__head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--sp-5);
-  margin-bottom: var(--sp-6);
-}
-.mdl-home__head h1 {
-  margin-bottom: var(--sp-2);
-}
-.mdl-home__head .mdl-lead {
-  margin: 0;
-}
-.mdl-home__date {
-  flex-shrink: 0;
-  margin: 0;
-  color: var(--c-ink-2);
-  font-size: var(--fs-lg);
-}
-.mdl-home__date::first-letter {
-  text-transform: uppercase;
-}
-
-/* Trois cartes égales, seules grandes actions de l'écran */
-.mdl-home__cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-5);
-}
-.mdl-homecard {
-  min-height: 300px;
-}
-.mdl-homecard > p {
-  color: var(--c-ink-2);
-}
-.mdl-homecard > p .mdl-badge {
-  margin-left: var(--sp-1);
-}
-.mdl-homecard__big {
-  color: var(--c-ink) !important;
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
-  line-height: var(--lh-tight);
-}
-.mdl-homecard__mini {
-  display: flex;
-  justify-content: center;
-  padding: var(--sp-1) 0;
-}
-.mdl-mini-placeholder {
-  display: grid;
-  place-items: center;
-  width: 176px;
-  height: 176px;
-  border-radius: var(--r-sm);
-  background: var(--c-paper-2);
-  color: var(--c-ink-2);
-  font-size: var(--fs-sm);
-}
-.mdl-homecard__steps {
-  margin: 0;
-  padding-left: 1.3em;
-  color: var(--c-ink-2);
-}
-.mdl-homecard__steps > li + li {
-  margin-top: var(--sp-1);
-}
-.mdl-homecard .mdl-card__footer {
-  justify-content: stretch;
-}
-.mdl-homecard .mdl-card__footer > .mdl-btn {
-  flex: 1 1 auto;
-}
-
-/* Bandeaux (dimanche, semaine ODS) */
-.mdl-home__banner {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-2) var(--sp-4);
-  margin-top: var(--sp-4);
-  border-left: 6px solid var(--c-accent);
-}
-.mdl-home__banner > .mdl-btn {
-  margin-left: auto;
-}
-
-.mdl-home__more {
-  margin-top: var(--sp-5);
-  color: var(--c-ink-2);
-  font-size: var(--fs-md);
-}
-.mdl-home__more a {
-  font-weight: var(--fw-bold);
-  margin: 0 var(--sp-1);
-}
-
-/* =====================================================================
    Choix du niveau (puzzle du jour), cartes de configuration
    ===================================================================== */
 .mdl-levelchoice .mdl-segmented {
@@ -406,38 +306,6 @@ a.mdl-logo:hover {
   background: var(--c-success-soft);
   border-color: color-mix(in srgb, var(--c-success) 45%, transparent);
   color: var(--c-success);
-}
-
-/* =====================================================================
-   Tous les exercices
-   ===================================================================== */
-.mdl-excards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-5);
-  margin-top: var(--sp-3);
-}
-@media (min-width: 1600px) {
-  .mdl-excards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-.mdl-excard {
-  min-height: 240px;
-}
-.mdl-excard__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--sp-2);
-}
-.mdl-excard h3 {
-  margin: 0;
-  font-size: var(--fs-xl);
-}
-.mdl-excard .mdl-card__footer {
-  justify-content: flex-start;
 }
 
 /* =====================================================================
@@ -801,10 +669,6 @@ html[data-text-size="tres-grand"] .mdl-setting {
 /* =====================================================================
    Compléments
    ===================================================================== */
-/* Accueil : conteneur de page (aucun réglage propre au-delà de .mdl-page) */
-.mdl-home {
-  padding-top: var(--sp-6);
-}
 /* Coordonnées : lignes alignées à droite près de la grille, colonnes en bas */
 .mdl-board__coord--row {
   justify-content: center;

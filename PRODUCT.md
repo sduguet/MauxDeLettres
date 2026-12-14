@@ -22,7 +22,7 @@ Application web statique (React + Vite) déployée sur Vercel, sans compte ni se
 
 ## Brand Commitments
 - Nom : « Maux de lettres » (le « x » mis en couleur dans le logo).
-- Direction fixée par Simon (décembre 2026) : univers de journal quotidien, façon grand quotidien, mais très moderne, avec de la couleur et du contraste ; boutons et parcours évidents, simples d'accès.
+- Direction fixée par Simon (décembre 2026), d'après deux images de référence : pour l'application, un univers bleu nuit et blanc avec un accent pêche, contours épais, boutons pilule, pastilles rondes, gouttes et taches d'encre, petites mascottes en tache d'encre ; pour le plateau, un feutre vert quadrillé dans un cadre en bois, des pions en bois clair et des cases primées colorées (rouge, jaune, bleu). Boutons et parcours évidents, simples d'accès. Une première maquette « journal » a été refusée.
 - Ton : vouvoiement, phrases courtes, chaleureux et adulte.
 
 ## Product Principles

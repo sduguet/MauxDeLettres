@@ -9,7 +9,7 @@ Conventions de ce document :
 - Les micro-copies entre « » sont **exactes** : à reprendre telles quelles. Centraliser toutes les chaînes dans `src/i18n/fr.ts` (accords au féminin : « sûre », « prête »).
 - Les exemples de mots sont illustratifs : la vérité vient du dictionnaire chargé.
 
-> **Maquette visuelle remplacée (décembre 2026).** Les couleurs, polices, rayons et ombres du § 2 sont remplacés par `DESIGN.md` à la racine (« Le Quotidien »). Les principes, parcours, écrans et micro-copies de ce document restent valables.
+> **Maquette visuelle remplacée (décembre 2026).** Les couleurs, polices, rayons et ombres du § 2 sont remplacés par `DESIGN.md` à la racine (« Encre »). Les principes, parcours, écrans et micro-copies de ce document restent valables.
 
 ---
 
@@ -122,7 +122,7 @@ Daltonisme : les cases « triple » sont foncées et les « double » claires, c
   --cell-ink: #7A6E5E;       /* libellés des cases (MT, LD…) si fond clair */
   --cell-mt: #A63D2F;        /* mot compte triple */
   --cell-mt-ink: #FFFFFF;
-  --cell-md: #EBC3B2;        /* mot compte double (et étoile) */
+  --cell-md: #efdeb1;        /* mot compte double (et étoile) */
   --cell-md-ink: #5C2318;
   --cell-lt: #1F5F7A;        /* lettre compte triple */
   --cell-lt-ink: #FFFFFF;

@@ -1297,6 +1297,7 @@
   letter-spacing: 0.04em;
   line-height: 1;
   pointer-events: none;
+  opacity: .4;
 }
 .mdl-star {
   width: 55%;
@@ -1947,8 +1948,6 @@ html[data-contrast="high"] .mdl-rack {
 }
 .mdl-correction__h {
   margin: var(--sp-3) 0 0;
-  padding-top: var(--sp-4);
-  border-top: 1px solid var(--c-line);
   font-size: var(--fs-lg);
 }
 .mdl-correction > .mdl-hint {
@@ -1980,7 +1979,7 @@ html[data-contrast="high"] .mdl-rack {
 .mdl-movelist {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
